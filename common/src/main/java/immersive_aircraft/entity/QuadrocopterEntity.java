@@ -2,13 +2,17 @@ package immersive_aircraft.entity;
 
 import immersive_aircraft.Items;
 import immersive_aircraft.Sounds;
+import immersive_aircraft.entity.misc.PassengerPositionDescriptor;
 import immersive_aircraft.item.upgrade.VehicleStat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 public class QuadrocopterEntity extends Rotorcraft {
@@ -35,6 +39,36 @@ public class QuadrocopterEntity extends Rotorcraft {
     @Override
     protected double getDefaultGravity() {
         return wasTouchingWater ? -0.04f : (1.0f - getEnginePower()) * super.getDefaultGravity();
+    }
+
+    @Override
+    public void move(@NotNull MoverType movementType, @NotNull Vec3 movement) {
+        Entity rider = getFirstPassenger();
+        PassengerPositionDescriptor seat = rider == null ? null : getPassengerPosition(rider);
+        if (seat == null || noPhysics) {
+            super.move(movementType, movement);
+            return;
+        }
+
+        Vec3 attachment = rider.getVehicleAttachmentPoint(this);
+        Vector3f seatOffset = transformVector(seat.x() - (float) attachment.x,
+                seat.y() - (float) attachment.y, seat.z() - (float) attachment.z);
+        Vec3 start = position();
+        AABB hull = getBoundingBox();
+        double riderTop = start.y + seatOffset.y + rider.getBbHeight();
+        if (riderTop <= hull.maxY) {
+            super.move(movementType, movement);
+            return;
+        }
+
+        // Leave room for rounding when the rider is positioned after the collision check.
+        double riderClearance = riderTop + 2.0 * Math.ulp((float) riderTop);
+        setBoundingBox(new AABB(hull.minX, hull.minY, hull.minZ, hull.maxX, riderClearance, hull.maxZ));
+        try {
+            super.move(movementType, movement);
+        } finally {
+            setBoundingBox(hull.move(position().subtract(start)));
+        }
     }
 
     @Override
