@@ -27,8 +27,8 @@
 
   "key.immersive_aircraft.dismount": "Dismount",
   "key.immersive_aircraft.boost": "Boost",
-  "key.immersive_aircraft.mouse_control": "Toggle mouse steering",
   "key.immersive_aircraft.free_look": "Free look (hold)",
+  "key.immersive_aircraft.open_config": "Open config",
 
   "guide.immersive_aircraft.throttle_up": "Throttle up",
   "guide.immersive_aircraft.throttle_down": "Throttle down",
@@ -97,8 +97,6 @@
   "immersive_aircraft.out_of_ammo": "Out of ammo!",
   "immersive_aircraft.repair": "%s%% repaired!",
   "immersive_aircraft.tried_dismount": "Press again to jump out!",
-  "immersive_aircraft.mouse_control_enabled": "Mouse steering enabled. Hold %s to look around.",
-  "immersive_aircraft.mouse_control_disabled": "Mouse steering disabled.",
 
   "immersive_aircraft.fuel.none": "No fuel!",
   "immersive_aircraft.fuel.out": "You ran out of fuel!",
@@ -137,6 +135,16 @@
   "option.immersive_aircraft.regenerateHealthEveryNTicks": "Automatically regenerates health every given tick, simulating vanilla behavior.",
   "option.immersive_aircraft.requireShiftForRepair": "Only repair when holding shift, otherwise just enter the vehicle.",
   "option.immersive_aircraft.defaultCanEnter": "Allow mobs to automatically board aircraft by default.",
+  "option.immersive_aircraft.mouseFlightControl": "Fly fixed-wing aircraft with the mouse (airborne only).",
+  "option.immersive_aircraft.mouseFlightSensitivity": "Mouse flight sensitivity.",
+  "option.immersive_aircraft.mouseFlightInvertPitch": "Invert mouse pitch while flying.",
+  "option.immersive_aircraft.mouseFlightAssist": "Auto-level assist: wings level once the reticle is on the nose.",
+  "option.immersive_aircraft.mouseFlightCameraDistance": "Third person camera distance multiplier in mouse flight.",
+  "option.immersive_aircraft.mouseFlightCameraSmoothing": "How quickly the camera chases the reticle (higher = snappier).",
+  "option.immersive_aircraft.showWtFlightHud": "War Thunder style flight HUD in the top-left: throttle, speed, altitude, radar altitude.",
+  "option.immersive_aircraft.wepDurationSeconds": "Afterburner duration in seconds: how long the throttle may stay above 100%.",
+  "option.immersive_aircraft.wepCooldownSeconds": "Afterburner cooldown in seconds. The throttle is capped at 100% until it expires.",
+  "immersive_aircraft.config_unavailable": "Cloth Config is not installed, edit config/immersive_aircraft.json instead.",
 
   "immersive_aircraft.tooltip.no_target": "Needs to be assembled on the floor!",
   "immersive_aircraft.tooltip.no_space": "Not enough space!",

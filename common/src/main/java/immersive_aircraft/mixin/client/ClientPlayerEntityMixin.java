@@ -19,12 +19,16 @@ public class ClientPlayerEntityMixin extends AbstractClientPlayer {
 
     @Inject(method = "getViewYRot", at = @At("HEAD"), cancellable = true)
     private void immersiveAircraft$mouseFlightYaw(float tickDelta, CallbackInfoReturnable<Float> cir) {
-        if (getRootVehicle() instanceof VehicleEntity vehicle && MouseFlight.isPiloting(vehicle)) {
-            float yaw = getYRot();
-            if (!MouseFlight.isEnabled(vehicle)) {
-                yaw += vehicle.getViewYRot(tickDelta) - vehicle.getYRot();
+        // Pilots only: upstream gates this on the controlling passenger, and a passenger's view
+        // must not inherit the aircraft yaw delta.
+        if (getRootVehicle() instanceof VehicleEntity vehicle && vehicle.getControllingPassenger() == this) {
+            if (MouseFlight.cameraOverridden(vehicle) && MouseFlight.lockToNose()) {
+                // First person mouse flight: the camera looks along the nose, so the view
+                // vector used for picking has to follow it too.
+                cir.setReturnValue(vehicle.getViewYRot(tickDelta));
+            } else {
+                cir.setReturnValue(getYRot() + vehicle.getViewYRot(tickDelta) - vehicle.getYRot());
             }
-            cir.setReturnValue(yaw);
         }
     }
 

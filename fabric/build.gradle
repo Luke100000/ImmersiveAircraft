@@ -10,6 +10,14 @@ sourceSets {
 }
 
 loom {
+    // The project ships mixin configs but no refmap was being generated, which leaves the
+    // annotation targets in named form inside an intermediary-remapped jar. Force the legacy
+    // mixin annotation processor so a refmap is produced and embedded.
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName = "immersive_aircraft.refmap.json"
+    }
+
     accessWidenerPath = project.rootProject.file("common/src/main/resources/immersive_aircraft.accessWidener")
 
     mods {

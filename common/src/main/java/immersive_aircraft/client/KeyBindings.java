@@ -20,7 +20,7 @@ public class KeyBindings {
     private static final boolean useMultiKeys = Config.getInstance().useCustomKeybindSystem && Main.MOD_LOADER.equals("fabric");
 
     public static final KeyMapping left, right, forward, backward, up, down, throttleUp, throttleDown, pull, push;
-    public static final KeyMapping dismount, boost, use, mouseControl, freeLook;
+    public static final KeyMapping dismount, boost, use, freeLook, openConfig;
 
     static {
         Minecraft client = Minecraft.getInstance();
@@ -38,8 +38,8 @@ public class KeyBindings {
 
         dismount = newKey("dismount", GLFW.GLFW_KEY_R);
         boost = newKey("boost", GLFW.GLFW_KEY_B);
-        mouseControl = newKey("mouse_control", GLFW.GLFW_KEY_GRAVE_ACCENT);
         freeLook = newKey("free_look", GLFW.GLFW_KEY_LEFT_ALT);
+        openConfig = newKey("open_config", GLFW.GLFW_KEY_RIGHT_BRACKET);
     }
 
     private static KeyMapping newControlKey(String name, int defaultKey, Supplier<KeyMapping> fallback) {

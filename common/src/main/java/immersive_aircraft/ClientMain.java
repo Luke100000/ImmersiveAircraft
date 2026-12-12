@@ -4,6 +4,7 @@ import immersive_aircraft.client.AircraftInput;
 import immersive_aircraft.client.KeyBindings;
 import immersive_aircraft.client.MouseFlight;
 import immersive_aircraft.config.Config;
+import immersive_aircraft.config.ConfigScreen;
 import immersive_aircraft.entity.InventoryVehicleEntity;
 import immersive_aircraft.entity.VehicleEntity;
 import immersive_aircraft.network.ClientMessageHandler;
@@ -11,6 +12,7 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 
 public class ClientMain {
@@ -46,12 +48,34 @@ public class ClientMain {
 
     private static long lastTime;
 
+    /**
+     * Opens the Cloth Config screen. If Cloth Config is not installed this degrades to a chat
+     * message instead of dying with a NoClassDefFoundError.
+     */
+    private static void openConfigScreen() {
+        try {
+            Class.forName("me.shedaniel.clothconfig2.api.ConfigBuilder");
+            Minecraft.getInstance().setScreen(ConfigScreen.getScreen(Config.getInstance()));
+        } catch (Throwable t) {
+            LocalPlayer player = Minecraft.getInstance().player;
+            if (player != null) {
+                player.displayClientMessage(Component.translatable("immersive_aircraft.config_unavailable"), true);
+            }
+        }
+    }
+
     public static void tick() {
         Minecraft client = Minecraft.getInstance();
 
         AircraftInput.init();
 
         MouseFlight.tick();
+
+        // Loader-independent config screen entry. NeoForge has the mod list button and Fabric has
+        // ModMenu, but this keybind works on both.
+        if (KeyBindings.openConfig.consumeClick()) {
+            openConfigScreen();
+        }
 
         if (client.screen != null || client.player == null || !(client.player.getRootVehicle() instanceof VehicleEntity)) {
             consumeClick(KeyBindings.boost);

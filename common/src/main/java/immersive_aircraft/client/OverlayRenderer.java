@@ -39,7 +39,17 @@ public class OverlayRenderer {
         Minecraft client = Minecraft.getInstance();
         if (client.options.hideGui) return;
 
-        MouseFlight.render(context);
+        if (client.player != null) {
+            // Mouse flight reticle / CCIP indicators (no upgrade item required)
+            if (client.player.getRootVehicle() instanceof VehicleEntity vehicle) {
+                MouseFlightHud.render(context, client, tickDelta, vehicle);
+            }
+
+            // War Thunder style flight HUD (THR / SPD / ALT / RALT), config gated
+            if (client.player.getRootVehicle() instanceof EngineVehicle aircraft) {
+                WtFlightHud.render(context, client, tickDelta, aircraft);
+            }
+        }
 
         if (client.gameMode != null && client.player != null) {
             INSTANCE.tick = (INSTANCE.tick + 1) % 60;

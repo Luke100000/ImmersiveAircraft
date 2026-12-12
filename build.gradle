@@ -6,7 +6,9 @@ def getAppVersion = { ->
                 .start()
         def tag = proc.inputStream.getText("UTF-8").trim()
         proc.waitFor()
-        return tag.endsWith("+${rootProject.minecraft_version}") ? tag : "${rootProject.minecraft_version}-SNAPSHOT"
+        // Upstream only accepted tags ending in "+<mc version>" (its own convention: 0.7.5+1.20.1).
+        // This fork names its releases "<mc version>-MouseFlight", so any tag is used as-is.
+        return tag.isEmpty() ? "${rootProject.minecraft_version}-SNAPSHOT" : tag
     } catch (Exception e) {
         println "Warning: ${e.message}, is git installed?"
         return "${rootProject.minecraft_version}-DEV"

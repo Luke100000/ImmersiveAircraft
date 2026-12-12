@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "immersive_aircraft",
   "version": "${version}",
-  "name": "Immersive Aircraft",
-  "description": "A bunch of rustic aircraft to travel, transport, and explore!\n",
+  "name": "Immersive Aircraft: Mouse Flight Fork",
+  "description": "Rustic aircraft with War Thunder style mouse flight, a flight HUD (THR/SPD/ALT/RALT) and afterburner (WEP).\\n\\nAn unofficial fork of Immersive Aircraft by Luke100000 (GPL-3.0). Everything is opt-in and off by default. Not affiliated with Gaijin Entertainment.",
   "authors": [
     "Luke100000"
   ],

@@ -77,6 +77,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
     private static final EntityDataAccessor<Float> DATA_HEALTH = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<CompoundTag> SEAT_ASSIGNMENTS = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<Float> ROLL = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> PILOT_INPUT_X = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> PILOT_INPUT_Y = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> PILOT_INPUT_Z = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
@@ -130,8 +131,17 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     private int previousSeatCapacity = -1;
     private boolean seatsNeedReconciliation;
 
+    /**
+     * Bank angle. Only the side that flies the aircraft can derive it from the control input, so
+     * every other side reads the value synchronized through {@link #receiveRoll(float)}.
+     */
     public float getRoll() {
-        return roll;
+        return isControlledByLocalInstance() ? roll : entityData.get(ROLL);
+    }
+
+    /** Server side entry point for the bank angle reported by the controlling client. */
+    public void receiveRoll(float value) {
+        entityData.set(ROLL, Mth.clamp(value, -180.0f, 180.0f));
     }
 
     public float getRoll(float tickDelta) {
@@ -339,6 +349,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         entityData.define(DATA_HEALTH, 1.0f);
         entityData.define(BOOST, 0);
         entityData.define(SEAT_ASSIGNMENTS, new CompoundTag());
+        entityData.define(ROLL, 0.0f);
         entityData.define(PILOT_INPUT_X, 0.0f);
         entityData.define(PILOT_INPUT_Y, 0.0f);
         entityData.define(PILOT_INPUT_Z, 0.0f);
@@ -586,6 +597,12 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         // pilot
         tickPilot();
 
+        // An unmanned vehicle cannot bank, and a pilot that dismounted while rolled would
+        // otherwise leave the last reported angle on the server forever.
+        if (!level().isClientSide && getControllingPassenger() == null && entityData.get(ROLL) != 0.0f) {
+            entityData.set(ROLL, 0.0f);
+        }
+
         // wobble
         if (getHurtTime() > 0) {
             setHurtTime(getHurtTime() - 1);
@@ -719,11 +736,15 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         //controls
         Entity pilot = getControllingPassenger();
         if (pilot instanceof Player player && player.isLocalPlayer()) {
-            setInputs(MouseFlight.yawInput(this, AircraftInput.axis(KeyBindings.left, KeyBindings.right)),
+            // Keyboard is always sampled. Mouse flight takes over the attitude in
+            // AircraftEntity#updateController and never consumes these values; sampling them
+            // anyway keeps the keyboard usable for add-on vehicles that bypass
+            // super.updateController(), instead of leaving them completely uncontrollable.
+            setInputs(AircraftInput.axis(KeyBindings.left, KeyBindings.right),
                     AircraftInput.axis(useAirplaneControls() ? KeyBindings.throttleUp : KeyBindings.up,
                             useAirplaneControls() ? KeyBindings.throttleDown : KeyBindings.down),
-                    MouseFlight.pitchInput(this, AircraftInput.axis(useAirplaneControls() ? KeyBindings.push : KeyBindings.forward,
-                            useAirplaneControls() ? KeyBindings.pull : KeyBindings.backward)));
+                    AircraftInput.axis(useAirplaneControls() ? KeyBindings.push : KeyBindings.forward,
+                            useAirplaneControls() ? KeyBindings.pull : KeyBindings.backward));
 
             localPilotInput = new PilotInput(movementX, movementY, movementZ);
             if (lastSentPilotInput == null || !localPilotInput.equals(lastSentPilotInput)
@@ -794,7 +815,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         Vector4f worldPosition = transformPosition(transform, x, y, z);
         passenger.setPos(worldPosition.x, worldPosition.y, worldPosition.z);
 
-        if (adaptPlayerRotation && !(level().isClientSide && passenger instanceof Player player && player.isLocalPlayer() && MouseFlight.isEnabled(this))) {
+        if (adaptPlayerRotation && !(level().isClientSide && passenger instanceof Player player && player.isLocalPlayer() && MouseFlight.cameraOverridden(this))) {
             passenger.setYRot(passenger.getYRot() + (getYRot() - yRotO));
             passenger.setYHeadRot(passenger.getYHeadRot() + (getYRot() - yRotO));
         }
@@ -859,7 +880,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         // A configured stance rotates the body without constraining the passenger's view.
         if (bodyYaw != 0.0f) return;
 
-        if (level().isClientSide && entity instanceof Player player && player.isLocalPlayer() && MouseFlight.isPiloting(this)) {
+        if (level().isClientSide && entity instanceof Player player && player.isLocalPlayer() && MouseFlight.cameraOverridden(this)) {
             float headYaw = Mth.clamp(Mth.wrapDegrees(entity.getYRot() - getYRot()), -85.0f, 85.0f);
             entity.setYHeadRot(getYRot() + headYaw);
             return;
@@ -1198,6 +1219,36 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
     public boolean isPilotCreative() {
         return getControllingPassenger() instanceof Player player && player.isCreative();
+    }
+
+    /**
+     * Whether this vehicle opts into mouse flight control. Off by default; fixed-wing aircraft
+     * turn it on in {@link AirplaneEntity}.
+     *
+     * <p>Rotorcraft and quadcopters are deliberately excluded: they already steer with the
+     * pilot's head, and stacking a second control law on top would make them spin.
+     *
+     * <p>Add-on vehicles that extend {@link AirplaneEntity} get mouse flight for free; those
+     * extending {@link VehicleEntity} or {@link AircraftEntity} directly keep the original
+     * behaviour untouched.
+     */
+    public boolean supportsMouseControl() {
+        return false;
+    }
+
+    /** Tick at which the mouse flight controller last actually ran (written by AircraftEntity). */
+    protected int lastMouseControlTick = -1000;
+
+    /**
+     * Whether the mouse controller ran within the last two ticks.
+     *
+     * <p>This is a safety net for add-on vehicles: if one overrides {@code updateController()}
+     * without calling {@code super}, the reticle control law never executes. Letting the camera
+     * take over anyway would leave the camera chasing the reticle while the airframe does not
+     * follow. Reporting "not live" here hands both the camera and the keyboard back to vanilla.
+     */
+    public boolean isMouseControlLive() {
+        return tickCount - lastMouseControlTick <= 2;
     }
 
     public double getZoom() {

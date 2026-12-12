@@ -120,6 +120,43 @@ public final class Config extends JsonConfig {
     @BooleanConfigEntry(true)
     public boolean defaultCanEnter;
 
+    // -- Mouse flight (fixed wing only, local pilot, airborne) ---------------------
+
+    /** Master switch. With it off the control path is the original keyboard one. */
+    @BooleanConfigEntry(false)
+    public boolean mouseFlightControl;
+
+    /** Reticle sensitivity multiplier (applied to the raw pixel delta). */
+    @FloatConfigEntry(value = 0.5f, min = 0.1f, max = 4.0f)
+    public float mouseFlightSensitivity;
+
+    @BooleanConfigEntry(false)
+    public boolean mouseFlightInvertPitch;
+
+    /** Auto-level assist: wings level out once the reticle sits on the nose. */
+    @BooleanConfigEntry(true)
+    public boolean mouseFlightAssist;
+
+    /** Third-person camera distance multiplier. */
+    @FloatConfigEntry(value = 0.6f, min = 0.3f, max = 3.0f)
+    public float mouseFlightCameraDistance;
+
+    /** Damping coefficient lambda for the camera chasing the reticle (higher = snappier). */
+    @FloatConfigEntry(value = 4.0f, min = 1.0f, max = 20.0f)
+    public float mouseFlightCameraSmoothing;
+
+    /** War Thunder style flight HUD in the top-left corner (THR / SPD / ALT / RALT). */
+    @BooleanConfigEntry(false)
+    public boolean showWtFlightHud;
+
+    /** Afterburner (WEP) duration in seconds: the throttle may stay above 100% for this long. */
+    @FloatConfigEntry(value = 60.0f, min = 5.0f, max = 600.0f)
+    public float wepDurationSeconds;
+
+    /** Afterburner cooldown in seconds: the throttle ceiling is forced back to 100% until it ends. */
+    @FloatConfigEntry(value = 180.0f, min = 0.0f, max = 900.0f)
+    public float wepCooldownSeconds;
+
     public Map<String, Boolean> canEnter = Map.of(
             "minecraft:player", false,
             "#immersive_aircraft:water_animals", false

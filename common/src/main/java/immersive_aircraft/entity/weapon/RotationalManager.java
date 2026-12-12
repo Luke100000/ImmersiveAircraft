@@ -2,6 +2,7 @@ package immersive_aircraft.entity.weapon;
 
 import com.mojang.math.Axis;
 import immersive_aircraft.Main;
+import immersive_aircraft.client.MouseFlight;
 import immersive_aircraft.entity.VehicleEntity;
 import net.minecraft.world.entity.Entity;
 import org.joml.Matrix3f;
@@ -55,6 +56,23 @@ public class RotationalManager {
     public Matrix3f getCamera(VehicleEntity vehicle, Entity operator) {
         Matrix3f camera = new Matrix3f();
 
+        // Mouse flight owns the camera, so the weapons aim along the camera rather than along the
+        // player rotation. Neither camera variant carries a roll of its own here: the third-person
+        // camera keeps the horizon level and the first-person one is locked to the nose, so the
+        // matrix is built from the angles alone.
+        if (MouseFlight.cameraOverridden(vehicle)) {
+            if (MouseFlight.lockToNose()) {
+                camera.rotate(Axis.XP.rotationDegrees(vehicle.getViewXRot(1.0f)));
+                camera.rotate(Axis.YP.rotationDegrees(vehicle.getViewYRot(1.0f) + 180.0f));
+            } else {
+                camera.rotate(Axis.XP.rotationDegrees(MouseFlight.cameraPitch(1.0f)));
+                camera.rotate(Axis.YP.rotationDegrees(MouseFlight.cameraYaw(1.0f) + 180.0f));
+            }
+            return camera;
+        }
+
+        // In first person the player pitch is already the aircraft pitch, so stacking the
+        // vehicle pitch on top would double the angle.
         if (vehicle.adaptPlayerRotation && Main.firstPersonGetter.isFirstPerson()) {
             camera.rotate(Axis.ZP.rotationDegrees(vehicle.getRoll()));
             camera.rotate(Axis.XP.rotationDegrees(vehicle.getXRot()));

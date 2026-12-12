@@ -1,0 +1,51 @@
+Third-party assets and licenses
+===============================
+
+This mod is licensed under GPL-3.0-only. See LICENSE.
+
+1) Immersive Aircraft (upstream, GPL-3.0-only)
+   Copyright Luke100000
+   https://github.com/Luke100000/ImmersiveAircraft
+   This fork is a derivative work of it. The mod id is unchanged, so this build
+   replaces the upstream mod rather than coexisting with it.
+
+2) MouseFlightUnity (MIT License)
+   Copyright (c) 2018 Brian Hernandez
+   https://github.com/brihernandez/MouseFlight
+   Used:
+     - assets/immersive_aircraft/textures/gui/ccip.png
+       (from Assets/MouseFlight/Demo/UI/Crosshair.png, converted to 8-bit RGBA)
+     - assets/immersive_aircraft/textures/gui/mouse_crosshair.png
+       (from Assets/MouseFlight/Demo/UI/MouseCrosshair.png, converted to 8-bit RGBA)
+     - the camera rig design (world-space reticle chased by both aircraft and camera)
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+3) JetBrains Mono NL Regular (SIL Open Font License 1.1)
+   Copyright 2020 The JetBrains Mono Project Authors
+   https://github.com/JetBrains/JetBrainsMono
+   Used: assets/immersive_aircraft/font/wt_hud.ttf
+   Full license text: assets/immersive_aircraft/font/OFL.txt (inside the jar)
+
+Trademarks
+----------
+"War Thunder" is a trademark of Gaijin Entertainment. This project is not
+affiliated with, endorsed by, or sponsored by Gaijin Entertainment; the phrase
+"War Thunder style" is used descriptively only. No War Thunder assets are
+included.

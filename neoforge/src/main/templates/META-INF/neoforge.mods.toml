@@ -9,10 +9,10 @@ config = "immersive_aircraft.mixins.json"
 [[mods]]
 modId = "immersive_aircraft"
 version = "${version}"
-displayName = "Immersive Aircraft"
+displayName = "Immersive Aircraft: Mouse Flight Fork"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/immersive-aircraft"
 authors = "Luke100000"
-description = "A bunch of rustic aircraft to travel, transport, and explore!"
+description = "Rustic aircraft with War Thunder style mouse flight, a flight HUD (THR/SPD/ALT/RALT) and afterburner (WEP). An unofficial fork of Immersive Aircraft by Luke100000 (GPL-3.0). Everything is opt-in and off by default. Not affiliated with Gaijin Entertainment."
 logoFile = "icon.png"
 itemIcon = "immersive_aircraft:biplane"
 
