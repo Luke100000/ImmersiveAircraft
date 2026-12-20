@@ -1,4 +1,5 @@
 package immersive_aircraft.entity.weapon;
+import net.minecraft.world.entity.EntitySpawnReason;
 
 import immersive_aircraft.Sounds;
 import immersive_aircraft.cobalt.network.NetworkHandler;
@@ -38,7 +39,7 @@ public class RotaryCannon extends BulletWeapon {
 
     @Override
     protected Entity getBullet(Vector4f position, Vector3f direction) {
-        BulletEntity bullet = BULLET.get().create(getEntity().level());
+        BulletEntity bullet = BULLET.get().create(getEntity().level(), EntitySpawnReason.TRIGGERED);
         assert bullet != null;
         bullet.setDamage(Config.getInstance().rotaryCannonDamage);
         bullet.setPos(position.x(), position.y(), position.z());

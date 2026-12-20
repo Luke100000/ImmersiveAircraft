@@ -1,6 +1,5 @@
 package immersive_aircraft.data;
 
-import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
@@ -11,17 +10,14 @@ import immersive_aircraft.item.upgrade.VehicleUpgradeRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
-public class UpgradeDataLoader extends SimpleJsonResourceReloadListener {
-    public UpgradeDataLoader() {
-        super(new Gson(), "aircraft_upgrades");
-    }
+public class UpgradeDataLoader extends SimplePreparableReloadListener<Map<ResourceLocation, JsonElement>> {
 
     @NotNull
     static VehicleUpgrade getAircraftUpgrade(JsonObject jsonObject) {
@@ -36,6 +32,11 @@ public class UpgradeDataLoader extends SimpleJsonResourceReloadListener {
     }
 
     @Override
+    protected Map<ResourceLocation, JsonElement> prepare(ResourceManager manager, ProfilerFiller profiler) {
+        return JsonLoading.scan(manager, "aircraft_upgrades");
+    }
+
+    @Override
     protected void apply(Map<ResourceLocation, JsonElement> jsonMap, ResourceManager manager, ProfilerFiller profiler) {
         // Clear existing upgrade values
         VehicleUpgradeRegistry.INSTANCE.reset();
@@ -43,7 +44,7 @@ public class UpgradeDataLoader extends SimpleJsonResourceReloadListener {
         jsonMap.forEach((identifier, jsonElement) -> {
             try {
                 if (BuiltInRegistries.ITEM.containsKey(identifier)) {
-                    Item item = BuiltInRegistries.ITEM.get(identifier);
+                    Item item = BuiltInRegistries.ITEM.getValue(identifier);
                     VehicleUpgrade upgrade = getAircraftUpgrade(jsonElement.getAsJsonObject());
                     VehicleUpgradeRegistry.INSTANCE.setUpgrade(item, upgrade);
                 } else {

@@ -55,6 +55,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
@@ -192,9 +195,9 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
         CompoundTag seats = entityData.get(SEAT_ASSIGNMENTS);
         String key = passenger.getStringUUID();
-        if (!seats.contains(key, Tag.TAG_INT)) return -1;
+        if (seats.getInt(key).isEmpty()) return -1;
 
-        int seat = seats.getInt(key);
+        int seat = seats.getInt(key).get();
         return seat >= 0 && seat < getPassengerSpace() ? seat : -1;
     }
 
@@ -242,8 +245,8 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
         CompoundTag seats = entityData.get(SEAT_ASSIGNMENTS).copy();
         Set<Integer> occupiedSeats = new HashSet<>();
-        for (String key : seats.getAllKeys()) {
-            occupiedSeats.add(seats.getInt(key));
+        for (String key : seats.keySet()) {
+            occupiedSeats.add(seats.getIntOr(key, -1));
         }
 
         int seat = findFreeSeat(passenger, occupiedSeats);
@@ -284,7 +287,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
         for (Entity passenger : getPassengers()) {
             String key = passenger.getStringUUID();
-            if (seats.contains(key, Tag.TAG_INT)) continue;
+            if (seats.getInt(key).isPresent()) continue;
 
             int seat = findFreeSeat(passenger, occupiedSeats);
             if (seat >= 0) {
@@ -350,11 +353,11 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     public static boolean canCollide(Entity entity, Entity other) {
-        return (other.canBeCollidedWith() || other.isPushable()) && !entity.isPassengerOfSameVehicle(other);
+        return (other.canBeCollidedWith(entity) || other.isPushable()) && !entity.isPassengerOfSameVehicle(other);
     }
 
     @Override
-    public boolean canBeCollidedWith() {
+    public boolean canBeCollidedWith(@Nullable Entity entity) {
         return true;
     }
 
@@ -369,8 +372,8 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     @Override
-    public boolean hurt(@NotNull DamageSource source, float amount) {
-        if (isInvulnerableTo(source)) {
+    public boolean hurtServer(@NotNull ServerLevel serverLevel, @NotNull DamageSource source, float amount) {
+        if (isInvulnerableToBase(source)) {
             return false;
         }
 
@@ -427,7 +430,9 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     @Override
     public void lavaHurt() {
         if (tickCount % 10 == 0) {
-            hurt(damageSources().lava(), 4.0f);
+            if (level() instanceof ServerLevel serverLevel) {
+                hurtServer(serverLevel, damageSources().lava(), 4.0f);
+            }
         }
     }
 
@@ -460,7 +465,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
             }
 
             // Drop stuff if enabled
-            if (level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS) && Config.getInstance().enableDropsForNonPlayer) {
+            if (level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS) && Config.getInstance().enableDropsForNonPlayer) {
                 dropInventory();
                 drop();
             }
@@ -490,7 +495,9 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         if (Config.getInstance().dropAircraft) {
             ItemStack stack = new ItemStack(asItem());
             addItemTag(stack);
-            spawnAtLocation(stack);
+            if (level() instanceof ServerLevel serverLevel) {
+                spawnAtLocation(serverLevel, stack);
+            }
         }
     }
 
@@ -499,7 +506,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     @Override
-    public void onAboveBubbleCol(boolean drag) {
+    public void onAboveBubbleColumn(boolean downwards, BlockPos pos) {
         level().addParticle(ParticleTypes.SPLASH, getX() + (double) random.nextFloat(), getY() + 0.7, getZ() + (double) random.nextFloat(), 0.0, 0.0, 0.0);
         if (random.nextInt(20) == 0) {
             level().playLocalSound(getX(), getY(), getZ(), getSwimSplashSound(), getSoundSource(), 1.0f, 0.8f + 0.4f * random.nextFloat(), false);
@@ -528,7 +535,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         return !isRemoved();
     }
 
-    @Override
+    // Previously an Entity override; vanilla no longer has lerpTo, so this is kept for the mod's own use.
     public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
         this.x = x;
         this.y = y;
@@ -608,7 +615,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         }
 
         // if it's the right side, update the velocity
-        if (isControlledByLocalInstance()) {
+        if (isLocalInstanceAuthoritative()) {
             updateVelocity();
 
             // boost
@@ -621,7 +628,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
             move(MoverType.SELF, getDeltaMovement());
         }
 
-        checkInsideBlocks();
+        applyEffectsFromBlocks();
 
         // auto enter
         List<Entity> list = level().getEntities(this, getBoundingBox().inflate(0.2f, -0.01f, 0.2f), EntitySelector.pushableBy(this));
@@ -636,7 +643,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         }
 
         // interpolate keys for visual feedback
-        if (isControlledByLocalInstance()) {
+        if (isLocalInstanceAuthoritative()) {
             pressingInterpolatedX.update(movementX);
             pressingInterpolatedY.update(movementY);
             pressingInterpolatedZ.update(movementZ);
@@ -740,7 +747,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     private void handleClientSync() {
-        if (isControlledByLocalInstance()) {
+        if (isLocalInstanceAuthoritative()) {
             interpolationSteps = 0;
             syncPacketPositionCodec(getX(), getY(), getZ());
         }
@@ -878,19 +885,17 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     @Override
-    protected void addAdditionalSaveData(@NotNull CompoundTag tag) {
-        tag.putFloat("VehicleHealth", getHealth());
-        tag.put("SeatAssignments", entityData.get(SEAT_ASSIGNMENTS).copy());
+    protected void addAdditionalSaveData(@NotNull ValueOutput output) {
+        output.putFloat("VehicleHealth", getHealth());
+        output.store("SeatAssignments", CompoundTag.CODEC, entityData.get(SEAT_ASSIGNMENTS).copy());
     }
 
     @Override
-    protected void readAdditionalSaveData(@NotNull CompoundTag tag) {
-        entityData.set(SEAT_ASSIGNMENTS, tag.getCompound("SeatAssignments").copy());
+    protected void readAdditionalSaveData(@NotNull ValueInput input) {
+        entityData.set(SEAT_ASSIGNMENTS, input.read("SeatAssignments", CompoundTag.CODEC).orElseGet(CompoundTag::new).copy());
         // Saved riders are attached after the vehicle's own NBT has been read.
         seatsNeedReconciliation = true;
-        if (tag.contains("VehicleHealth")) {
-            setHealth(tag.getFloat("VehicleHealth"));
-        }
+        setHealth(input.getFloatOr("VehicleHealth", getHealth()));
     }
 
     public void addItemTag(ItemStack stack) {
@@ -1204,14 +1209,6 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         return 0.0;
     }
 
-    @Override
-    public AABB getBoundingBoxForCulling() {
-        AABB box = super.getBoundingBoxForCulling();
-        for (AABB additionalShape : getAdditionalShapes()) {
-            box = box.minmax(additionalShape);
-        }
-        return box;
-    }
 
     public void setAnimationVariables(float tickDelta) {
         BBAnimationVariables.set("pressing_interpolated_x", pressingInterpolatedX.getSmooth(tickDelta));
@@ -1222,6 +1219,15 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         BBAnimationVariables.set("velocity_x", (float) speed.x);
         BBAnimationVariables.set("velocity_y", (float) speed.y);
         BBAnimationVariables.set("velocity_z", (float) speed.z);
+    }
+
+    /** Bounding box used for culling: the hitbox extended by all additional shapes. */
+    public AABB getBoundingBoxForCulling() {
+        AABB box = getBoundingBox();
+        for (AABB additionalShape : getAdditionalShapes()) {
+            box = box.minmax(additionalShape);
+        }
+        return box;
     }
 
     @Override

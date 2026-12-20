@@ -5,7 +5,6 @@ import immersive_aircraft.entity.EngineVehicle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.FastColor;
 import net.minecraft.world.level.block.NoteBlock;
 
 import java.util.EnumMap;

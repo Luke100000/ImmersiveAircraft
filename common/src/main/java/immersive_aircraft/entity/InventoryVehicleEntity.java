@@ -1,4 +1,7 @@
 package immersive_aircraft.entity;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import immersive_aircraft.WeaponRegistry;
 import immersive_aircraft.cobalt.network.NetworkHandler;
@@ -19,8 +22,6 @@ import immersive_aircraft.network.s2c.OpenGuiRequest;
 import immersive_aircraft.screen.VehicleScreenHandler;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.Entity;
@@ -127,8 +128,8 @@ public abstract class InventoryVehicleEntity extends DyeableVehicleEntity implem
             boolean isCargo = slot.type().equals(VehicleInventoryDescription.INVENTORY);
             if (isCargo && Config.getInstance().dropInventory || !isCargo && Config.getInstance().dropUpgrades) {
                 ItemStack stack = getSlot(slot.index()).get();
-                if (!stack.isEmpty()) {
-                    this.spawnAtLocation(stack.copyAndClear());
+                if (!stack.isEmpty() && level() instanceof ServerLevel serverLevel) {
+                    this.spawnAtLocation(serverLevel, stack.copyAndClear());
                 }
             }
         }
@@ -173,18 +174,17 @@ public abstract class InventoryVehicleEntity extends DyeableVehicleEntity implem
     }
 
     @Override
-    protected void addAdditionalSaveData(@NotNull CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
+    protected void addAdditionalSaveData(@NotNull ValueOutput output) {
+        super.addAdditionalSaveData(output);
 
-        tag.put("Inventory", getInventory().createTag(this.registryAccess()));
+        getInventory().writeSlots(output.childrenList("Inventory"));
     }
 
     @Override
-    protected void readAdditionalSaveData(@NotNull CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    protected void readAdditionalSaveData(@NotNull ValueInput input) {
+        super.readAdditionalSaveData(input);
 
-        ListTag nbtList = tag.getList("Inventory", 10);
-        getInventory().fromTag(nbtList, this.registryAccess());
+        getInventory().readSlots(input.childrenListOrEmpty("Inventory"));
     }
 
     @Override

@@ -58,7 +58,7 @@ public class ClientMain {
             consumeClick(KeyBindings.dismount);
         }
 
-        Main.frameTime = client.getTimer().getGameTimeDeltaTicks();
+        Main.frameTime = client.getDeltaTracker().getGameTimeDeltaTicks();
 
         // Only tick once per tick
         if (client.level == null || client.level.getGameTime() == lastTime) {

@@ -21,15 +21,15 @@ public class GuiMixin {
     @Inject(method = "renderCrosshair", at = @At("HEAD"))
     private void immersiveAircraft$moveCrosshair(GuiGraphics graphics, DeltaTracker delta, CallbackInfo ci) {
         if (MouseFlight.isEnabled()) {
-            graphics.pose().pushPose();
-            graphics.pose().translate(0, graphics.guiHeight() * (MouseFlight.CROSSHAIR_HEIGHT - 0.5f), 0);
+            graphics.pose().pushMatrix();
+            graphics.pose().translate(0.0f, graphics.guiHeight() * (MouseFlight.CROSSHAIR_HEIGHT - 0.5f));
         }
     }
 
     @Inject(method = "renderCrosshair", at = @At("RETURN"))
     private void immersiveAircraft$restoreCrosshair(GuiGraphics graphics, DeltaTracker delta, CallbackInfo ci) {
         if (MouseFlight.isEnabled()) {
-            graphics.pose().popPose();
+            graphics.pose().popMatrix();
         }
     }
 

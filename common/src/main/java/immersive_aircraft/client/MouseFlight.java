@@ -1,7 +1,5 @@
 package immersive_aircraft.client;
 
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.systems.RenderSystem;
 import immersive_aircraft.Main;
 import immersive_aircraft.entity.AircraftEntity;
 import immersive_aircraft.entity.AirplaneEntity;
@@ -9,6 +7,7 @@ import immersive_aircraft.entity.VehicleEntity;
 import immersive_aircraft.item.upgrade.VehicleStat;
 import immersive_aircraft.mixin.client.GameRendererAccessorMixin;
 import net.minecraft.client.Camera;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
@@ -169,14 +168,9 @@ public final class MouseFlight {
             return;
         }
 
-        graphics.flush();
-        RenderSystem.enableBlend();
-        RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.ONE_MINUS_DST_COLOR, GlStateManager.DestFactor.ONE_MINUS_SRC_COLOR, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
-        graphics.pose().pushPose();
-        graphics.pose().translate(x, y, 0);
-        graphics.blitSprite(NOSE_CURSOR, -4, -4, 9, 9);
-        graphics.pose().popPose();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableBlend();
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x, y);
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NOSE_CURSOR, -4, -4, 9, 9);
+        graphics.pose().popMatrix();
     }
 }

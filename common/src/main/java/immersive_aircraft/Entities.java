@@ -1,4 +1,6 @@
 package immersive_aircraft;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 
 import immersive_aircraft.cobalt.registration.Registration;
 import immersive_aircraft.entity.*;
@@ -77,6 +79,6 @@ public interface Entities {
 
     static <T extends Entity> Supplier<EntityType<T>> register(String name, EntityType.Builder<T> builder) {
         ResourceLocation id = Main.locate(name);
-        return Registration.register(BuiltInRegistries.ENTITY_TYPE, id, () -> builder.build(id.toString()));
+        return Registration.register(BuiltInRegistries.ENTITY_TYPE, id, () -> builder.build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
     }
 }

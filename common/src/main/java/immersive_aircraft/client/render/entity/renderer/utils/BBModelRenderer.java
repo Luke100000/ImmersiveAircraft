@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.Material;
-import net.minecraft.util.FastColor;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.joml.Matrix3f;
@@ -105,7 +105,7 @@ public class BBModelRenderer {
                 BBFace.BBVertex v = face.vertices[i];
                 Vector3f p = positionMatrix.transformPosition(v.x, v.y, v.z, new Vector3f());
                 Vector3f n = normalMatrix.transform(v.nx, v.ny, v.nz, new Vector3f());
-                int color = FastColor.ARGB32.colorFromFloat(alpha, red, green, blue);
+                int color = ARGB.colorFromFloat(alpha, red, green, blue);
                 vertexConsumer.addVertex(p.x, p.y, p.z, color, v.u, v.v, OverlayTexture.NO_OVERLAY, light, n.x, n.y, n.z);
             }
         }

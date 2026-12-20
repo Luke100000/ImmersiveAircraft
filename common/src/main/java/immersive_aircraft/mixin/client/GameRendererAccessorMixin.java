@@ -8,5 +8,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 @Mixin(GameRenderer.class)
 public interface GameRendererAccessorMixin {
     @Invoker("getFov")
-    double immersiveAircraft$getFov(Camera camera, float tickDelta, boolean useFovSetting);
+    float immersiveAircraft$getFov(Camera camera, float tickDelta, boolean useFovSetting);
 }

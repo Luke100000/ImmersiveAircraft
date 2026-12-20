@@ -1,6 +1,5 @@
 package immersive_aircraft.fabric;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import immersive_aircraft.*;
 import immersive_aircraft.client.AircraftInput;
 import immersive_aircraft.client.KeyBindings;
@@ -13,7 +12,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
@@ -43,21 +41,16 @@ public final class ClientFabric implements ClientModInitializer {
 
         HudRenderCallback.EVENT.register(ClientFabric::renderOverlay);
 
-        ItemColors.ITEM_COLOR_PROVIDERS.forEach((item, itemColor) -> ColorProviderRegistry.ITEM.register(itemColor, item.get()));
-
         KeyBindings.list.forEach(KeyBindingHelper::registerKeyBinding);
         ItemTooltipCallback.EVENT.register(this::itemTooltipCallback);
     }
 
     private static void renderOverlay(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
-        guiGraphics.flush();
-        guiGraphics.pose().pushPose();
+        guiGraphics.pose().pushMatrix();
         try {
             OverlayRenderer.renderOverlay(guiGraphics, deltaTracker.getGameTimeDeltaTicks(), 49);
-            guiGraphics.flush();
         } finally {
-            guiGraphics.pose().popPose();
-            RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+            guiGraphics.pose().popMatrix();
         }
     }
 

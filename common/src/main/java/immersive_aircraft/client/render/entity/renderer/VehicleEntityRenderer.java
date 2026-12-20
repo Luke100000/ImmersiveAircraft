@@ -11,14 +11,13 @@ import immersive_aircraft.resources.bbmodel.BBModel;
 import immersive_aircraft.resources.bbmodel.BBObject;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 
-public abstract class VehicleEntityRenderer<T extends VehicleEntity> extends EntityRenderer<T> {
+public abstract class VehicleEntityRenderer<T extends VehicleEntity> extends ImmersiveEntityRenderer<T> {
     public VehicleEntityRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
@@ -29,7 +28,7 @@ public abstract class VehicleEntityRenderer<T extends VehicleEntity> extends Ent
 
 
     @Override
-    public void render(T entity, float yaw, float tickDelta, PoseStack matrixStack, MultiBufferSource vertexConsumerProvider, int light) {
+    protected void renderImmersive(T entity, float yaw, float tickDelta, PoseStack matrixStack, MultiBufferSource vertexConsumerProvider, int light) {
         PoseStack.Pose peek = matrixStack.last();
 
         matrixStack.pushPose();
@@ -43,8 +42,6 @@ public abstract class VehicleEntityRenderer<T extends VehicleEntity> extends Ent
         renderLocal(entity, yaw, tickDelta, matrixStack, peek, vertexConsumerProvider, light);
 
         matrixStack.popPose();
-
-        super.render(entity, yaw, tickDelta, matrixStack, vertexConsumerProvider, light);
     }
 
     public void renderLocal(T entity, float yaw, float tickDelta, PoseStack matrixStack, PoseStack.Pose peek, MultiBufferSource vertexConsumerProvider, int light) {
@@ -100,7 +97,6 @@ public abstract class VehicleEntityRenderer<T extends VehicleEntity> extends Ent
 
     private static final ResourceLocation TEXTURE = ResourceLocation.parse("invalid");
 
-    @Override
     public ResourceLocation getTextureLocation(@NotNull T aircraft) {
         return TEXTURE;
     }

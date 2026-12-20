@@ -46,9 +46,13 @@ dependencies {
         exclude(group: "me.shedaniel.cloth", module: "cloth-config")
     }
 
-    modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api-intermediary:${jei_version}"
-    modCompileOnly("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}") { transitive false }
-    modLocalRuntime "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+    // JEI ainda não tem build Fabric para 1.21.8 (confirmado via API do Modrinth:
+    // há build para 1.21.1 e depois só a partir de 1.21.10) — removido nesta tentativa
+    // de port para 1.21.8, já que o coordinate abaixo não existe no maven do JEI
+    // para essa minecraft_version e quebraria a resolução de dependências.
+    // modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api-intermediary:${jei_version}"
+    // modCompileOnly("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}") { transitive false }
+    // modLocalRuntime "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
 
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}") { transitive false }
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin:${rei_version}") { transitive false }

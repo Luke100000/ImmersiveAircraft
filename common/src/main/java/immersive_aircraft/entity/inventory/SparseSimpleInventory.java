@@ -6,13 +6,12 @@ import immersive_aircraft.entity.InventoryVehicleEntity;
 import immersive_aircraft.network.c2s.InventoryRequest;
 import immersive_aircraft.network.s2c.InventoryUpdateMessage;
 import immersive_aircraft.screen.VehicleScreenHandler;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public class SparseSimpleInventory extends SimpleContainer {
     private final NonNullList<ItemStack> tracked;
@@ -24,32 +23,29 @@ public class SparseSimpleInventory extends SimpleContainer {
         tracked = NonNullList.withSize(size, ItemStack.EMPTY);
     }
 
-    @Override
-    public void fromTag(ListTag tag, HolderLookup.Provider levelRegistry) {
+    /** Reads the slot list written by {@link #writeSlots}. */
+    public void readSlots(ValueInput.ValueInputList list) {
         for (int i = 0; i < this.getContainerSize(); i++) {
             this.setItem(i, ItemStack.EMPTY);
         }
-        for (int i = 0; i < tag.size(); i++) {
-            CompoundTag compoundTag = tag.getCompound(i);
-            int j = compoundTag.getByte("Slot") & 255;
+        list.stream().forEach(slot -> {
+            int j = slot.getByteOr("Slot", (byte) 0) & 255;
             if (j < this.getContainerSize()) {
-                this.setItem(j, ItemStack.parse(levelRegistry, compoundTag).orElse(ItemStack.EMPTY));
+                this.setItem(j, slot.read(ItemStack.MAP_CODEC).orElse(ItemStack.EMPTY));
             }
-        }
+        });
     }
 
-    @Override
-    public ListTag createTag(HolderLookup.Provider levelRegistry) {
-        ListTag listTag = new ListTag();
+    /** Writes only the non-empty slots, each tagged with its slot index. */
+    public void writeSlots(ValueOutput.ValueOutputList list) {
         for (int i = 0; i < this.getContainerSize(); i++) {
             ItemStack itemStack = this.getItem(i);
             if (!itemStack.isEmpty()) {
-                CompoundTag compoundTag = new CompoundTag();
-                compoundTag.putByte("Slot", (byte) i);
-                listTag.add(itemStack.save(levelRegistry, compoundTag));
+                ValueOutput slot = list.addChild();
+                slot.putByte("Slot", (byte) i);
+                slot.store(ItemStack.MAP_CODEC, itemStack);
             }
         }
-        return listTag;
     }
 
     public void tick(InventoryVehicleEntity entity) {

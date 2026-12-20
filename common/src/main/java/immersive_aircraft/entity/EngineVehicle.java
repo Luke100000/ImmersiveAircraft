@@ -13,7 +13,8 @@ import immersive_aircraft.resources.bbmodel.BBAnimationVariables;
 import immersive_aircraft.util.InterpolatedFloat;
 import immersive_aircraft.util.Utils;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -308,7 +309,7 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
     public void setEngineTarget(float engineTarget) {
         if (getFuelUtilization() > 0 || engineTarget == 0) {
             if (level().isClientSide) {
-                if (isControlledByLocalInstance() && getEngineTarget() != engineTarget) {
+                if (isLocalInstanceAuthoritative() && getEngineTarget() != engineTarget) {
                     NetworkHandler.sendToServer(new EnginePowerMessage(engineTarget));
                 }
                 if (getFuelUtilization() > 0 && getEngineTarget() == 0.0 && engineTarget > 0) {
@@ -369,20 +370,20 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
     }
 
     @Override
-    protected void addAdditionalSaveData(@NotNull CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
+    protected void addAdditionalSaveData(@NotNull ValueOutput output) {
+        super.addAdditionalSaveData(output);
 
         for (int i = 0; i < fuel.length; i++) {
-            tag.putInt("Fuel" + i, fuel[i]);
+            output.putInt("Fuel" + i, fuel[i]);
         }
     }
 
     @Override
-    protected void readAdditionalSaveData(@NotNull CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
+    protected void readAdditionalSaveData(@NotNull ValueInput input) {
+        super.readAdditionalSaveData(input);
 
         for (int i = 0; i < fuel.length; i++) {
-            fuel[i] = tag.getInt("Fuel" + i);
+            fuel[i] = input.getIntOr("Fuel" + i, 0);
         }
     }
 

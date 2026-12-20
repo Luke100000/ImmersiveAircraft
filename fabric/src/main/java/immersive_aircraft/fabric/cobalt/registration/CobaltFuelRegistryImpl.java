@@ -3,7 +3,7 @@ package immersive_aircraft.fabric.cobalt.registration;
 import immersive_aircraft.cobalt.registration.CobaltFuelRegistry;
 import immersive_aircraft.util.Utils;
 import net.fabricmc.fabric.api.item.v1.FabricItemStack;
-import net.fabricmc.fabric.api.registry.FuelRegistry;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -11,18 +11,23 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 
 public class CobaltFuelRegistryImpl extends CobaltFuelRegistry {
+    private static MinecraftServer server;
+
     public CobaltFuelRegistryImpl() {
         INSTANCE = this;
+        ServerLifecycleEvents.SERVER_STARTED.register(started -> server = started);
+        ServerLifecycleEvents.SERVER_STOPPED.register(stopped -> server = null);
     }
 
     @Override
     public int get(ItemStack stack) {
-        Integer time = FuelRegistry.INSTANCE.get(stack.getItem());
-        return time == null ? 0 : time;
+        // Vanilla fuel times are provided by the running server's fuel table (absent on a remote-only client).
+        return server == null ? 0 : server.fuelValues().burnDuration(stack);
     }
 
     @Override

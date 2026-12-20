@@ -34,7 +34,7 @@ public class VehicleUpgradesMessage extends Message {
 
         int upgradeCount = buffer.readInt();
         for (int i = 0; i < upgradeCount; i++) {
-            Item item = BuiltInRegistries.ITEM.get(buffer.readResourceLocation());
+            Item item = BuiltInRegistries.ITEM.getValue(buffer.readResourceLocation());
             upgrades.put(item, readUpgrade(buffer));
         }
     }

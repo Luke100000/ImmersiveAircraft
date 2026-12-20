@@ -4,10 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import immersive_aircraft.Main;
+import immersive_aircraft.client.render.entity.renderer.ImmersiveEntityRenderer;
 import immersive_aircraft.entity.bullet.BulletEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
@@ -15,7 +15,7 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
-public class BulletEntityRenderer<T extends BulletEntity> extends EntityRenderer<T> {
+public class BulletEntityRenderer<T extends BulletEntity> extends ImmersiveEntityRenderer<T> {
     private static final ResourceLocation TEXTURE = Main.locate("textures/entity/bullet.png");
     private static final RenderType RENDER_TYPE = RenderType.entityCutoutNoCull(TEXTURE);
 
@@ -24,7 +24,7 @@ public class BulletEntityRenderer<T extends BulletEntity> extends EntityRenderer
     }
 
     @Override
-    public void render(T entity, float entityYaw, float partialTicks, PoseStack matrixStack, MultiBufferSource buffer, int packedLight) {
+    protected void renderImmersive(T entity, float entityYaw, float partialTicks, PoseStack matrixStack, MultiBufferSource buffer, int packedLight) {
         matrixStack.pushPose();
         float scale = entity.getScale();
         matrixStack.scale(scale, scale, scale);
@@ -40,7 +40,6 @@ public class BulletEntityRenderer<T extends BulletEntity> extends EntityRenderer
         vertex(vertexConsumer, matrix4f, matrix3f, packedLight, 1.0f, 1.0f, 1.0f, 0.0f);
         vertex(vertexConsumer, matrix4f, matrix3f, packedLight, 0.0f, 1.0f, 0.0f, 0.0f);
         matrixStack.popPose();
-        super.render(entity, entityYaw, partialTicks, matrixStack, buffer, packedLight);
     }
 
     private static void vertex(VertexConsumer vertexConsumer, Matrix4f matrix4f, Matrix3f matrix3f, int light, float x, float y, float u, float v) {
@@ -53,7 +52,6 @@ public class BulletEntityRenderer<T extends BulletEntity> extends EntityRenderer
                 .setNormal(n.x(), n.y(), n.z());
     }
 
-    @Override
     public ResourceLocation getTextureLocation(T entity) {
         return TEXTURE;
     }
