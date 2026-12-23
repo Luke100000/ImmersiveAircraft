@@ -6,39 +6,44 @@ import com.mojang.math.Axis;
 import immersive_aircraft.Main;
 import immersive_aircraft.client.render.entity.renderer.ImmersiveEntityRenderer;
 import immersive_aircraft.entity.bullet.BulletEntity;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 public class BulletEntityRenderer<T extends BulletEntity> extends ImmersiveEntityRenderer<T> {
-    private static final ResourceLocation TEXTURE = Main.locate("textures/entity/bullet.png");
-    private static final RenderType RENDER_TYPE = RenderType.entityCutoutNoCull(TEXTURE);
+    private static final Identifier TEXTURE = Main.locate("textures/entity/bullet.png");
+    private static final RenderType RENDER_TYPE = RenderTypes.entityCutout(TEXTURE, false);
+    private static final float VISUAL_SCALE = 1.6f;
 
     public BulletEntityRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 
     @Override
-    protected void renderImmersive(T entity, float entityYaw, float partialTicks, PoseStack matrixStack, MultiBufferSource buffer, int packedLight) {
+    protected void renderImmersive(T entity, float entityYaw, float partialTicks, PoseStack matrixStack, SubmitNodeCollector buffer, int packedLight) {
         matrixStack.pushPose();
-        float scale = entity.getScale();
+        // Slightly larger than the hitbox-scale so the tracer is readable at distance.
+        float scale = entity.getScale() * VISUAL_SCALE;
         matrixStack.scale(scale, scale, scale);
         matrixStack.translate(0.0, 0.5, 0.0);
-        matrixStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
+        matrixStack.mulPose(this.entityRenderDispatcher.camera.rotation());
         matrixStack.mulPose(Axis.YP.rotationDegrees(180.0f));
-        PoseStack.Pose pose = matrixStack.last();
-        Matrix4f matrix4f = pose.pose();
-        Matrix3f matrix3f = pose.normal();
-        VertexConsumer vertexConsumer = buffer.getBuffer(RENDER_TYPE);
-        vertex(vertexConsumer, matrix4f, matrix3f, packedLight, 0.0f, 0.0f, 0.0f, 1.0f);
-        vertex(vertexConsumer, matrix4f, matrix3f, packedLight, 1.0f, 0.0f, 1.0f, 1.0f);
-        vertex(vertexConsumer, matrix4f, matrix3f, packedLight, 1.0f, 1.0f, 1.0f, 0.0f);
-        vertex(vertexConsumer, matrix4f, matrix3f, packedLight, 0.0f, 1.0f, 0.0f, 0.0f);
+        buffer.submitCustomGeometry(matrixStack, RENDER_TYPE, (pose, vertexConsumer) -> {
+            Matrix4f matrix4f = pose.pose();
+            Matrix3f matrix3f = pose.normal();
+            // The tracer glows, so it ignores the surrounding light and stays visible in dark areas.
+            vertex(vertexConsumer, matrix4f, matrix3f, LightCoordsUtil.FULL_BRIGHT, 0.0f, 0.0f, 0.0f, 1.0f);
+            vertex(vertexConsumer, matrix4f, matrix3f, LightCoordsUtil.FULL_BRIGHT, 1.0f, 0.0f, 1.0f, 1.0f);
+            vertex(vertexConsumer, matrix4f, matrix3f, LightCoordsUtil.FULL_BRIGHT, 1.0f, 1.0f, 1.0f, 0.0f);
+            vertex(vertexConsumer, matrix4f, matrix3f, LightCoordsUtil.FULL_BRIGHT, 0.0f, 1.0f, 0.0f, 0.0f);
+        });
         matrixStack.popPose();
     }
 
@@ -52,7 +57,7 @@ public class BulletEntityRenderer<T extends BulletEntity> extends ImmersiveEntit
                 .setNormal(n.x(), n.y(), n.z());
     }
 
-    public ResourceLocation getTextureLocation(T entity) {
+    public Identifier getTextureLocation(T entity) {
         return TEXTURE;
     }
 }

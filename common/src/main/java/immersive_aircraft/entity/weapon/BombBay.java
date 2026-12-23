@@ -1,5 +1,6 @@
 package immersive_aircraft.entity.weapon;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntitySpawnRequest;
 
 import immersive_aircraft.Entities;
 import immersive_aircraft.Main;
@@ -52,7 +53,7 @@ public class BombBay extends BulletWeapon {
         CompoundTag compoundTag = new CompoundTag();
         compoundTag.putString("id", identifier);
         compoundTag.putInt(TAG_FUSE, 80);
-        return EntityType.loadEntityRecursive(compoundTag, getEntity().level(), EntitySpawnReason.TRIGGERED, (e) -> {
+        return EntityType.loadEntityRecursive(compoundTag, getEntity().level(), new EntitySpawnRequest(EntitySpawnReason.TRIGGERED, false), (e) -> {
             e.snapTo(position.x(), position.y(), position.z(), e.getYRot(), e.getXRot());
             e.setDeltaMovement(vel.x(), vel.y(), vel.z());
             return e;

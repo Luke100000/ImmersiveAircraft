@@ -5,12 +5,14 @@ import net.minecraft.resources.ResourceKey;
 import immersive_aircraft.cobalt.registration.Registration;
 import immersive_aircraft.entity.*;
 import immersive_aircraft.entity.bullet.BulletEntity;
+import immersive_aircraft.entity.bullet.HeavyBolt;
 import immersive_aircraft.entity.bullet.TinyTNT;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.projectile.arrow.Arrow;
 
 import java.util.function.Supplier;
 
@@ -65,6 +67,13 @@ public interface Entities {
             .fireImmune()
     );
 
+    Supplier<EntityType<Arrow>> HEAVY_BOLT = register("heavy_bolt", EntityType.Builder
+            .<Arrow>of(HeavyBolt::new, MobCategory.MISC)
+            .sized(0.5f, 0.5f)
+            .clientTrackingRange(4)
+            .updateInterval(20)
+    );
+
     Supplier<EntityType<TinyTNT>> TINY_TNT = register("tiny_tnt", EntityType.Builder
             .of(TinyTNT::new, MobCategory.MISC)
             .sized(0.375f, 0.375f)
@@ -78,7 +87,7 @@ public interface Entities {
     }
 
     static <T extends Entity> Supplier<EntityType<T>> register(String name, EntityType.Builder<T> builder) {
-        ResourceLocation id = Main.locate(name);
+        Identifier id = Main.locate(name);
         return Registration.register(BuiltInRegistries.ENTITY_TYPE, id, () -> builder.build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
     }
 }

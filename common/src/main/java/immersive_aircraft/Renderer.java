@@ -15,6 +15,7 @@ public class Renderer {
         Registration.register(Entities.BAMBOO_HOPPER.get(), BambooHopperEntityRenderer::new);
 
         Registration.register(Entities.BULLET.get(), BulletEntityRenderer::new);
+        Registration.register(Entities.HEAVY_BOLT.get(), HeavyBoltRenderer::new);
         Registration.register(Entities.TINY_TNT.get(), TinyTNTRenderer::new);
     }
 }

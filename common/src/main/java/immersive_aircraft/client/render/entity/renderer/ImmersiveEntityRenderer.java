@@ -1,16 +1,17 @@
 package immersive_aircraft.client.render.entity.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 /**
  * Adapts this mod's entity-based renderers to the render-state API. The state keeps the entity and the frame values
- * captured when it is extracted, and {@link #renderImmersive} receives them back at render time.
+ * captured when it is extracted, and {@link #renderImmersive} receives them back at submit time.
  */
 public abstract class ImmersiveEntityRenderer<T extends Entity> extends EntityRenderer<T, ImmersiveEntityRenderer.State<T>> {
     public static class State<T extends Entity> extends EntityRenderState {
@@ -37,11 +38,11 @@ public abstract class ImmersiveEntityRenderer<T extends Entity> extends EntityRe
     }
 
     @Override
-    public void render(State<T> state, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
-        renderImmersive(state.entity, state.yaw, state.tickDelta, poseStack, bufferSource, packedLight);
-        super.render(state, poseStack, bufferSource, packedLight);
+    public void submit(State<T> state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState cameraState) {
+        renderImmersive(state.entity, state.yaw, state.tickDelta, poseStack, collector, state.lightCoords);
+        super.submit(state, poseStack, collector, cameraState);
     }
 
     /** Renders the entity itself; name tags and leashes are handled by the superclass afterwards. */
-    protected abstract void renderImmersive(T entity, float yaw, float tickDelta, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight);
+    protected abstract void renderImmersive(T entity, float yaw, float tickDelta, PoseStack poseStack, SubmitNodeCollector collector, int packedLight);
 }

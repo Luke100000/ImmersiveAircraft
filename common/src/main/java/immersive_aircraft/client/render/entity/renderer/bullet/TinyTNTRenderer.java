@@ -4,26 +4,29 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import immersive_aircraft.client.render.entity.renderer.ImmersiveEntityRenderer;
 import immersive_aircraft.entity.bullet.TinyTNT;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
+import net.minecraft.client.renderer.block.BlockModelResolver;
+import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.TntMinecartRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 
 public class TinyTNTRenderer extends ImmersiveEntityRenderer<TinyTNT> {
-    private final BlockRenderDispatcher blockRenderer;
+    private final BlockModelResolver blockModelResolver;
 
     public TinyTNTRenderer(EntityRendererProvider.Context context) {
         super(context);
         this.shadowRadius = 0.2f;
-        this.blockRenderer = context.getBlockRenderDispatcher();
+        this.blockModelResolver = context.getBlockModelResolver();
     }
 
     @Override
-    protected void renderImmersive(TinyTNT entity, float entityYaw, float partialTicks, PoseStack matrixStack, MultiBufferSource buffer, int packedLight) {
+    protected void renderImmersive(TinyTNT entity, float entityYaw, float partialTicks, PoseStack matrixStack, SubmitNodeCollector buffer, int packedLight) {
         matrixStack.pushPose();
         matrixStack.translate(0.0, 0.5, 0.0);
         int i = entity.getFuse();
@@ -39,11 +42,13 @@ public class TinyTNTRenderer extends ImmersiveEntityRenderer<TinyTNT> {
         matrixStack.mulPose(Axis.YP.rotationDegrees(-90.0f));
         matrixStack.translate(-0.5, -0.5, 0.5);
         matrixStack.mulPose(Axis.YP.rotationDegrees(90.0f));
-        TntMinecartRenderer.renderWhiteSolidBlock(this.blockRenderer, Blocks.TNT.defaultBlockState(), matrixStack, buffer, packedLight, i / 5 % 2 == 0);
+        BlockModelRenderState tnt = new BlockModelRenderState();
+        blockModelResolver.update(tnt, Blocks.TNT.defaultBlockState(), BlockDisplayContext.create());
+        TntMinecartRenderer.submitWhiteSolidBlock(tnt, matrixStack, buffer, packedLight, i / 5 % 2 == 0, OverlayTexture.NO_OVERLAY);
         matrixStack.popPose();
     }
 
-    public ResourceLocation getTextureLocation(TinyTNT entity) {
+    public Identifier getTextureLocation(TinyTNT entity) {
         return TextureAtlas.LOCATION_BLOCKS;
     }
 }

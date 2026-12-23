@@ -53,7 +53,7 @@ public interface Items {
 
     static Supplier<Item> register(String name, Function<Item.Properties, Item> item) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Main.locate(name));
-        Supplier<Item> register = Registration.register(BuiltInRegistries.ITEM, key.location(), () -> item.apply(new Item.Properties().setId(key)));
+        Supplier<Item> register = Registration.register(BuiltInRegistries.ITEM, key.identifier(), () -> item.apply(new Item.Properties().setId(key)));
         items.add(register);
         return register;
     }
@@ -61,7 +61,7 @@ public interface Items {
     static void bootstrap() {
     }
 
-    static List<ItemStack> getSortedItems() {
+    public static List<ItemStack> getSortedItems() {
         return items.stream().map(i -> i.get().getDefaultInstance()).toList();
     }
 }

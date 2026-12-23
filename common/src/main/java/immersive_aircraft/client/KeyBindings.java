@@ -1,6 +1,7 @@
 package immersive_aircraft.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.Window;
 import immersive_aircraft.Main;
 import immersive_aircraft.config.Config;
 import immersive_aircraft.mixin.client.KeyMappingAccessorMixin;
@@ -16,6 +17,7 @@ import java.util.function.Supplier;
 
 public class KeyBindings {
     public static final List<KeyMapping> list = new LinkedList<>();
+    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Main.locate("immersive_aircraft_tab"));
     private static final Set<InputConstants.Key> physicalKeys = new HashSet<>();
     private static final boolean useMultiKeys = Config.getInstance().useCustomKeybindSystem && Main.MOD_LOADER.equals("fabric");
 
@@ -48,7 +50,7 @@ public class KeyBindings {
 
     private static KeyMapping newControlKey(String name, int defaultKey, InputConstants.Type type, Supplier<KeyMapping> fallback) {
         String translationKey = "key.immersive_aircraft." + (useMultiKeys ? "multi_" : "fallback_") + name;
-        String category = "itemGroup.immersive_aircraft.immersive_aircraft_tab";
+        KeyMapping.Category category = CATEGORY;
         KeyMapping key = useMultiKeys
                 ? new MultiKeyMapping(translationKey, type, defaultKey, fallback, category)
                 : new FallbackKeyMapping(translationKey, InputConstants.Type.KEYSYM, fallback, category);
@@ -61,7 +63,7 @@ public class KeyBindings {
                 "key.immersive_aircraft." + name,
                 InputConstants.Type.KEYSYM,
                 code,
-                "itemGroup.immersive_aircraft.immersive_aircraft_tab"
+                CATEGORY
         );
         list.add(key);
         return key;
@@ -104,7 +106,7 @@ public class KeyBindings {
     }
 
     public static void refreshPhysicalKeys(Iterable<KeyMapping> bindings) {
-        long window = Minecraft.getInstance().getWindow().getWindow();
+        Window window = Minecraft.getInstance().getWindow();
         for (KeyMapping binding : bindings) {
             InputConstants.Key key = getBoundKey(binding);
             if (key.getType() == InputConstants.Type.KEYSYM && !key.equals(InputConstants.UNKNOWN)) {

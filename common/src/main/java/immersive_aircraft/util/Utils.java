@@ -7,7 +7,7 @@ import com.google.gson.JsonPrimitive;
 import immersive_aircraft.cobalt.registration.CobaltFuelRegistry;
 import immersive_aircraft.config.Config;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -71,7 +71,7 @@ public class Utils {
 
         for (Map.Entry<String, Integer> entry : fuels.entrySet()) {
             if (entry.getKey().startsWith("#")) {
-                ResourceLocation tag = ResourceLocation.tryParse(entry.getKey().substring(1));
+                Identifier tag = Identifier.tryParse(entry.getKey().substring(1));
                 if (tag != null && fluid.is(TagKey.create(BuiltInRegistries.FLUID.key(), tag))) {
                     return entry.getValue();
                 }

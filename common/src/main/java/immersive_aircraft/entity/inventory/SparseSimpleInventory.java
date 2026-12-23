@@ -49,7 +49,7 @@ public class SparseSimpleInventory extends SimpleContainer {
     }
 
     public void tick(InventoryVehicleEntity entity) {
-        if (entity.level().isClientSide) {
+        if (entity.level().isClientSide()) {
             // Sync initial inventory
             if (!inventoryRequested) {
                 NetworkHandler.sendToServer(new InventoryRequest(entity.getId()));

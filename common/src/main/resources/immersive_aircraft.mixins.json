@@ -12,8 +12,8 @@
   "client": [
     "client.AbstractClientPlayerMixin", "client.AircraftControlsMixin", "client.CameraMixin",
     "client.ClientPlayerEntityMixin", "client.ClientPlayerInteractionManagerMixin",
-    "client.ClientPlayNetworkHandlerMixin", "client.ControllableHintsMixin", "client.EntityRenderStateMixin",
-    "client.GameRendererAccessorMixin", "client.GuiMixin",
+    "client.ClientPlayNetworkHandlerMixin", "client.EntityRenderStateMixin",
+    "client.GuiMixin",
     "client.KeyboardHandlerMixin", "client.KeyMappingAccessorMixin", "client.KeyMappingMixin",
     "client.LivingEntityRendererMixin", "client.MidnightControlsHintsMixin", "client.PlayerEntityRendererMixin"
   ]

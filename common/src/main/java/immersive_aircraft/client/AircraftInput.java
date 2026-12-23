@@ -1,8 +1,6 @@
 package immersive_aircraft.client;
 
 import immersive_aircraft.CompatUtil;
-import immersive_aircraft.client.compat.ControllableInput;
-import immersive_aircraft.client.compat.ControlifyInput;
 import immersive_aircraft.client.compat.MidnightControlsInput;
 import immersive_aircraft.entity.AirplaneEntity;
 import net.minecraft.client.KeyMapping;
@@ -17,20 +15,14 @@ public final class AircraftInput {
         if (CompatUtil.isModLoaded("midnightcontrols")) {
             MidnightControlsInput.registerDefaults();
         }
-        if (CompatUtil.isModLoaded("controllable")) {
-            ControllableInput.registerDefaults();
-        }
     }
 
     public static void init() {
         // Saved controller mappings must load before adding the dismount default.
         if (initialized || !Minecraft.getInstance().isGameLoadFinished()) return;
         initialized = true;
-        if (CompatUtil.isModLoaded("controlify")) {
-            controller = new ControlifyInput();
-        } else if (CompatUtil.isModLoaded("controllable")) {
-            controller = new ControllableInput();
-        } else if (CompatUtil.isModLoaded("midnightcontrols")) {
+        // Controlify 4.x and Controllable 26.2 integrations are parked (see parked-26.2/) until ported.
+        if (CompatUtil.isModLoaded("midnightcontrols")) {
             controller = new MidnightControlsInput();
         }
     }
@@ -47,7 +39,7 @@ public final class AircraftInput {
 
     public static float throttle() {
         Minecraft client = Minecraft.getInstance();
-        if (client.screen != null || !client.isWindowActive()
+        if (client.gui.screen() != null || !client.isWindowActive()
             || KeyBindings.isPhysicalDown(KeyBindings.throttleUp) || KeyBindings.isPhysicalDown(KeyBindings.throttleDown)) {
             return -1;
         }
@@ -64,7 +56,7 @@ public final class AircraftInput {
 
     public static float strength(KeyMapping key) {
         Minecraft client = Minecraft.getInstance();
-        if (client.screen != null || !client.isWindowActive()) {
+        if (client.gui.screen() != null || !client.isWindowActive()) {
             return 0;
         }
         float value = controller.strength(key);

@@ -47,6 +47,6 @@ public class ClientPlayNetworkHandlerMixin {
         if (vehicle.getPassengerSpace() > 1) {
             message = message.copy().append(" - ").append(Component.translatable("immersive_aircraft.seat_controls"));
         }
-        client.gui.setOverlayMessage(message, false);
+        client.gui.hud.setOverlayMessage(message, false);
     }
 }

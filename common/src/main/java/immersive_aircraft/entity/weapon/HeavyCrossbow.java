@@ -1,13 +1,14 @@
 package immersive_aircraft.entity.weapon;
 
+import immersive_aircraft.Entities;
 import immersive_aircraft.cobalt.network.NetworkHandler;
 import immersive_aircraft.config.Config;
 import immersive_aircraft.entity.VehicleEntity;
+import immersive_aircraft.entity.bullet.HeavyBolt;
 import immersive_aircraft.entity.misc.WeaponMount;
 import immersive_aircraft.network.c2s.FireMessage;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.Arrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.joml.Matrix3f;
@@ -53,7 +54,9 @@ public class HeavyCrossbow extends BulletWeapon {
     @Override
     protected Entity getBullet(Vector4f position, Vector3f direction) {
         ItemStack ammo = getAmmoStack();
-        Arrow arrow = new Arrow(getEntity().level(), position.x(), position.y(), position.z(), ammo, null);
+        HeavyBolt arrow = new HeavyBolt(Entities.HEAVY_BOLT.get(), getEntity().level());
+        arrow.setPos(position.x(), position.y(), position.z());
+        arrow.setAmmo(ammo);
         arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
         arrow.setOwner(getOperator());
         arrow.shoot(direction.x(), direction.y() + 0.1f, direction.z(), getVelocity(), getInaccuracy());

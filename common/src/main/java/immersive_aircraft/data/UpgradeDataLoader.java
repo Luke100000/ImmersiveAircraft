@@ -8,7 +8,7 @@ import immersive_aircraft.item.upgrade.VehicleStat;
 import immersive_aircraft.item.upgrade.VehicleUpgrade;
 import immersive_aircraft.item.upgrade.VehicleUpgradeRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -17,7 +17,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
-public class UpgradeDataLoader extends SimplePreparableReloadListener<Map<ResourceLocation, JsonElement>> {
+public class UpgradeDataLoader extends SimplePreparableReloadListener<Map<Identifier, JsonElement>> {
 
     @NotNull
     static VehicleUpgrade getAircraftUpgrade(JsonObject jsonObject) {
@@ -32,12 +32,12 @@ public class UpgradeDataLoader extends SimplePreparableReloadListener<Map<Resour
     }
 
     @Override
-    protected Map<ResourceLocation, JsonElement> prepare(ResourceManager manager, ProfilerFiller profiler) {
+    protected Map<Identifier, JsonElement> prepare(ResourceManager manager, ProfilerFiller profiler) {
         return JsonLoading.scan(manager, "aircraft_upgrades");
     }
 
     @Override
-    protected void apply(Map<ResourceLocation, JsonElement> jsonMap, ResourceManager manager, ProfilerFiller profiler) {
+    protected void apply(Map<Identifier, JsonElement> jsonMap, ResourceManager manager, ProfilerFiller profiler) {
         // Clear existing upgrade values
         VehicleUpgradeRegistry.INSTANCE.reset();
 

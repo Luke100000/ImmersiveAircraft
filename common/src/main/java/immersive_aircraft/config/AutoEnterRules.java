@@ -3,7 +3,7 @@ package immersive_aircraft.config;
 import immersive_aircraft.Main;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 
@@ -36,7 +36,7 @@ public final class AutoEnterRules {
 
         boolean matchedAllow = false;
         for (TagRule rule : TAG_RULES) {
-            if (type.is(rule.tag())) {
+            if (type.builtInRegistryHolder().is(rule.tag())) {
                 if (!rule.allowed()) {
                     return false;
                 }
@@ -54,7 +54,7 @@ public final class AutoEnterRules {
         }
 
         boolean tagRule = key.startsWith("#");
-        ResourceLocation id = ResourceLocation.tryParse(tagRule ? key.substring(1) : key);
+        Identifier id = Identifier.tryParse(tagRule ? key.substring(1) : key);
         if (id == null) {
             warnInvalidRule(key);
             return;

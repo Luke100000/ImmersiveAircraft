@@ -15,8 +15,9 @@ import immersive_aircraft.resources.bbmodel.BBModel;
 import immersive_aircraft.resources.bbmodel.BBObject;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.DyeColor;
@@ -32,7 +33,7 @@ public abstract class InventoryVehicleRenderer<T extends InventoryVehicleEntity>
     }
 
     @Override
-    public void renderLocal(T entity, float yaw, float tickDelta, PoseStack matrixStack, PoseStack.Pose peek, MultiBufferSource vertexConsumerProvider, int light) {
+    public void renderLocal(T entity, float yaw, float tickDelta, PoseStack matrixStack, PoseStack.Pose peek, SubmitNodeCollector vertexConsumerProvider, int light) {
         super.renderLocal(entity, yaw, tickDelta, matrixStack, peek, vertexConsumerProvider, light);
 
         //Render weapons
@@ -49,7 +50,7 @@ public abstract class InventoryVehicleRenderer<T extends InventoryVehicleEntity>
         }
     }
 
-    public void renderBanners(BBModel model, BBObject ignoredObject, MultiBufferSource vertexConsumerProvider, T entity, PoseStack matrixStack, int light, float ignoredTime, ModelPartRenderHandler<T> ignoredModelPartRenderer) {
+    public void renderBanners(BBModel model, BBObject ignoredObject, SubmitNodeCollector vertexConsumerProvider, T entity, PoseStack matrixStack, int light, float ignoredTime, ModelPartRenderHandler<T> ignoredModelPartRenderer) {
         List<ItemStack> slots = entity.getSlots(VehicleInventoryDescription.BANNER);
         int i = 0;
         for (ItemStack slot : slots) {
@@ -66,14 +67,20 @@ public abstract class InventoryVehicleRenderer<T extends InventoryVehicleEntity>
         }
     }
 
-    public void renderSails(BBObject object, MultiBufferSource vertexConsumerProvider, T entity, PoseStack matrixStack, int light, float time) {
+    public void renderSails(BBObject object, SubmitNodeCollector vertexConsumerProvider, T entity, PoseStack matrixStack, int light, float time) {
         List<ItemStack> slots = entity.getSlots(VehicleInventoryDescription.DYE);
         ItemStack stack = slots.stream().findFirst().orElse(ItemStack.EMPTY);
         DyeColor color;
-        if (stack.getItem() instanceof DyeItem item) {
-            color = item.getDyeColor();
-        } else {
-            color = DyeColor.WHITE;
+        color = DyeColor.WHITE;
+        if (stack.getItem() instanceof DyeItem) {
+            // DyeItem no longer exposes its color, so it is resolved from the item id (e.g. minecraft:red_dye).
+            String itemPath = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+            for (DyeColor candidate : DyeColor.VALUES) {
+                if (itemPath.equals(candidate.getSerializedName() + "_dye")) {
+                    color = candidate;
+                    break;
+                }
+            }
         }
         int c = color.getTextureDiffuseColor();
         float r = ((c >> 16) & 0xFF) / 255.0f;

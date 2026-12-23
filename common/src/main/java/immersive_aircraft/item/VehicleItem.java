@@ -65,7 +65,7 @@ public class VehicleItem extends DescriptionItem {
                 return InteractionResult.FAIL;
             }
 
-            if (!world.isClientSide) {
+            if (!world.isClientSide()) {
                 world.addFreshEntity(entity);
                 world.gameEvent(user, GameEvent.ENTITY_PLACE, BlockPos.containing(hitResult.getLocation()));
                 if (!user.getAbilities().instabuild) {
@@ -82,7 +82,7 @@ public class VehicleItem extends DescriptionItem {
     }
 
     private static void error(Player user, String message) {
-        user.displayClientMessage(Component.translatable(message).withStyle(ChatFormatting.RED), true);
+        user.sendOverlayMessage(Component.translatable(message).withStyle(ChatFormatting.RED));
     }
 
     @Override

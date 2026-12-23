@@ -43,7 +43,7 @@ import org.joml.Vector3f;
 
 import java.util.*;
 
-public abstract class InventoryVehicleEntity extends DyeableVehicleEntity implements ContainerListener, MenuProvider, Container, HasCustomInventoryScreen {
+public abstract class InventoryVehicleEntity extends DyeableVehicleEntity implements MenuProvider, Container, HasCustomInventoryScreen {
     private final VehicleProperties properties;
     private SparseSimpleInventory inventory;
     protected final Map<Integer, List<Weapon>> weapons = new HashMap<>();
@@ -106,7 +106,6 @@ public abstract class InventoryVehicleEntity extends DyeableVehicleEntity implem
 
     protected void initInventory() {
         this.inventory = new SparseSimpleInventory(getInventoryDescription().getInventorySize());
-        this.inventory.addListener(this);
     }
 
     public SparseSimpleInventory getInventory() {
@@ -115,11 +114,6 @@ public abstract class InventoryVehicleEntity extends DyeableVehicleEntity implem
             initInventory();
         }
         return inventory;
-    }
-
-    @Override
-    public void containerChanged(Container sender) {
-
     }
 
     @Override
@@ -153,9 +147,9 @@ public abstract class InventoryVehicleEntity extends DyeableVehicleEntity implem
     }
 
     @Override
-    public InteractionResult interact(Player player, InteractionHand hand) {
+    public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
         if (getHealth() >= 1.0) {
-            if (!player.level().isClientSide && player.isSecondaryUseActive() && !isPassengerOfSameVehicle(player)) {
+            if (!player.level().isClientSide() && player.isSecondaryUseActive() && !isPassengerOfSameVehicle(player)) {
                 Entity primaryPassenger = getPassengerInSeat(0);
                 if (primaryPassenger != null) {
                     // Kick out the pilot
@@ -170,7 +164,7 @@ public abstract class InventoryVehicleEntity extends DyeableVehicleEntity implem
                 openInventory(serverPlayer);
             }
         }
-        return super.interact(player, hand);
+        return super.interact(player, hand, location);
     }
 
     @Override
@@ -326,7 +320,7 @@ public abstract class InventoryVehicleEntity extends DyeableVehicleEntity implem
 
     @Override
     public SlotAccess getSlot(int slot) {
-        return SlotAccess.forContainer(getInventory(), slot);
+        return SlotAccess.of(() -> getInventory().getItem(slot), stack -> getInventory().setItem(slot, stack));
     }
 
     public Map<Integer, List<Weapon>> getWeapons() {

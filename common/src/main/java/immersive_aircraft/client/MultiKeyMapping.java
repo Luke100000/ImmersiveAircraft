@@ -20,11 +20,11 @@ public class MultiKeyMapping extends KeyMapping {
 
     public static final Map<InputConstants.Key, List<MultiKeyMapping>> KEY_TO_BINDING = new HashMap<>();
 
-    public MultiKeyMapping(String translationKey, InputConstants.Type type, int code, String category) {
+    public MultiKeyMapping(String translationKey, InputConstants.Type type, int code, KeyMapping.Category category) {
         this(translationKey, type, code, () -> null, category);
     }
 
-    public MultiKeyMapping(String translationKey, InputConstants.Type type, int code, Supplier<KeyMapping> fallbackKey, String category) {
+    public MultiKeyMapping(String translationKey, InputConstants.Type type, int code, Supplier<KeyMapping> fallbackKey, KeyMapping.Category category) {
         super(translationKey, type, GLFW.GLFW_KEY_UNKNOWN, category);
 
         this.fallbackKey = fallbackKey;

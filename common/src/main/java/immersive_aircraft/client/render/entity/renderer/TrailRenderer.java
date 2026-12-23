@@ -5,28 +5,33 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import immersive_aircraft.Main;
 import immersive_aircraft.entity.misc.Trail;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix3f;
 import org.joml.Vector3f;
 
 public class TrailRenderer {
-    private static final ResourceLocation identifier = Main.locate("textures/entity/trail.png");
+    private static final Identifier identifier = Main.locate("textures/entity/trail.png");
 
-    public static void render(Trail trail, MultiBufferSource vertexConsumerProvider, PoseStack.Pose matrices) {
+    public static void render(Trail trail, SubmitNodeCollector collector, PoseStack.Pose matrices) {
         if (trail.nullEntries >= trail.size || trail.entries == 0) {
             return;
         }
 
-        VertexConsumer lineVertexConsumer = vertexConsumerProvider.getBuffer(RenderType.beaconBeam(identifier, true));
+        // The pose is copied into a fresh stack so the geometry can be queued and written when the collector flushes.
+        PoseStack stack = new PoseStack();
+        stack.last().set(matrices);
         int light = 15728640;
+        Vec3 pos = Minecraft.getInstance().gameRenderer.mainCamera().position();
 
-        Vec3 pos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-        Matrix3f matrix = matrices.normal();
+        collector.submitCustomGeometry(stack, RenderTypes.beaconBeam(identifier, true),
+                (pose, lineVertexConsumer) -> drawTrail(trail, lineVertexConsumer, pose.normal(), pos, light));
+    }
 
+    private static void drawTrail(Trail trail, VertexConsumer lineVertexConsumer, Matrix3f matrix, Vec3 pos, int light) {
         //todo a custom vertex indexing methode would be beneficial here
         for (int i = 1; i < Math.min(trail.entries, trail.size); i++) {
             int pre = ((i + trail.lastIndex - 1) % trail.size) * 7;

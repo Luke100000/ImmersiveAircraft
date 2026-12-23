@@ -22,9 +22,6 @@
     "client": [
       "immersive_aircraft.fabric.ClientFabric"
     ],
-    "controlify": [
-      "immersive_aircraft.client.compat.ControlifyGuide"
-    ],
     "modmenu": [
       "immersive_aircraft.config.ModMenuIntegration"
     ],
@@ -42,8 +39,6 @@
     "fabric-api-base": "*"
   },
   "suggests": {
-    "controlify": "*",
-    "controllable": "*",
     "midnightcontrols": "*"
   },
   "breaks": {

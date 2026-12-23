@@ -2,8 +2,8 @@ package immersive_aircraft.entity;
 
 import com.google.common.collect.Lists;
 import com.mojang.math.Axis;
-import earth.terrarium.adastra.api.systems.GravityApi;
 import immersive_aircraft.AircraftStats;
+import immersive_aircraft.AdAstraGravity;
 import immersive_aircraft.CompatUtil;
 import immersive_aircraft.Main;
 import immersive_aircraft.Sounds;
@@ -22,7 +22,7 @@ import immersive_aircraft.network.c2s.CommandMessage;
 import immersive_aircraft.network.c2s.PilotInputMessage;
 import immersive_aircraft.resources.bbmodel.BBAnimationVariables;
 import immersive_aircraft.util.InterpolatedFloat;
-import net.minecraft.BlockUtil;
+import net.minecraft.util.BlockUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,9 +34,11 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -54,7 +56,7 @@ import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -76,10 +78,17 @@ import java.util.*;
  * Abstract vehicle, which handles player input, collisions, passengers, and destruction
  */
 public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEntity {
-    public final ResourceLocation identifier;
+    public final Identifier identifier;
 
     private static final EntityDataAccessor<Float> DATA_HEALTH = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
-    private static final EntityDataAccessor<CompoundTag> SEAT_ASSIGNMENTS = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataSerializer<CompoundTag> COMPOUND_TAG_SERIALIZER = EntityDataSerializer.forValueType(ByteBufCodecs.COMPOUND_TAG);
+
+    static {
+        // Custom serializers must be registered before any entity defines data with them.
+        EntityDataSerializers.registerSerializer(COMPOUND_TAG_SERIALIZER);
+    }
+
+    private static final EntityDataAccessor<CompoundTag> SEAT_ASSIGNMENTS = SynchedEntityData.defineId(VehicleEntity.class, COMPOUND_TAG_SERIALIZER);
     private static final EntityDataAccessor<Float> PILOT_INPUT_X = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> PILOT_INPUT_Y = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> PILOT_INPUT_Z = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.FLOAT);
@@ -214,7 +223,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     public boolean changeSeat(Player player, int targetSeat) {
-        if (level().isClientSide || player.getVehicle() != this || targetSeat < 0 || targetSeat >= getPassengerSpace()) {
+        if (level().isClientSide() || player.getVehicle() != this || targetSeat < 0 || targetSeat >= getPassengerSpace()) {
             return false;
         }
 
@@ -231,9 +240,9 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
         validatePilotInput();
 
-        player.displayClientMessage(Component.translatable("immersive_aircraft.seat_selected", targetSeat + 1), true);
+        player.sendOverlayMessage(Component.translatable("immersive_aircraft.seat_selected", targetSeat + 1));
         if (occupant instanceof Player otherPlayer) {
-            otherPlayer.displayClientMessage(Component.translatable("immersive_aircraft.seat_selected", currentSeat + 1), true);
+            otherPlayer.sendOverlayMessage(Component.translatable("immersive_aircraft.seat_selected", currentSeat + 1));
         }
         return true;
     }
@@ -241,7 +250,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     @Override
     protected void addPassenger(@NotNull Entity passenger) {
         super.addPassenger(passenger);
-        if (level().isClientSide || getSeatIndex(passenger) >= 0) return;
+        if (level().isClientSide() || getSeatIndex(passenger) >= 0) return;
 
         CompoundTag seats = entityData.get(SEAT_ASSIGNMENTS).copy();
         Set<Integer> occupiedSeats = new HashSet<>();
@@ -267,7 +276,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
             lastSentPilotInput = null;
         }
 
-        if (level().isClientSide) return;
+        if (level().isClientSide()) return;
 
         CompoundTag seats = entityData.get(SEAT_ASSIGNMENTS).copy();
         seats.remove(passenger.getStringUUID());
@@ -384,7 +393,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
             }
         }
 
-        if (level().isClientSide || isRemoved()) {
+        if (level().isClientSide() || isRemoved()) {
             return true;
         }
 
@@ -445,7 +454,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         if (health <= 0) {
             setHealth(0);
 
-            if (!level().isClientSide && getControllingPassenger() instanceof Player player) {
+            if (!level().isClientSide() && getControllingPassenger() instanceof Player player) {
                 player.awardStat(AircraftStats.CRASHES, 1);
             }
 
@@ -465,14 +474,14 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
             }
 
             // Drop stuff if enabled
-            if (level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS) && Config.getInstance().enableDropsForNonPlayer) {
+            if (level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.ENTITY_DROPS) && Config.getInstance().enableDropsForNonPlayer) {
                 dropInventory();
                 drop();
             }
         } else {
             setHealth(health);
 
-            if (!level().isClientSide && getControllingPassenger() instanceof Player player) {
+            if (!level().isClientSide() && getControllingPassenger() instanceof Player player) {
                 player.awardStat(AircraftStats.DAMAGE_RECEIVED, Mth.floor(amount * 20 + 0.5));
             }
         }
@@ -551,14 +560,14 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
     @Override
     public void tick() {
-        if (!level().isClientSide && (seatsNeedReconciliation || previousSeatCapacity != getPassengerSpace())) {
+        if (!level().isClientSide() && (seatsNeedReconciliation || previousSeatCapacity != getPassengerSpace())) {
             reconcilePassengerSeats();
             previousSeatCapacity = getPassengerSpace();
             seatsNeedReconciliation = false;
         }
 
         Entity pilot = getControllingPassenger();
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             validatePilotInput();
         }
 
@@ -633,7 +642,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         // auto enter
         List<Entity> list = level().getEntities(this, getBoundingBox().inflate(0.2f, -0.01f, 0.2f), EntitySelector.pushableBy(this));
         if (!list.isEmpty()) {
-            boolean bl = !level().isClientSide && !(getControllingPassenger() instanceof Player);
+            boolean bl = !level().isClientSide() && !(getControllingPassenger() instanceof Player);
             for (Entity entity : list) {
                 if (entity.hasPassenger(this)) continue;
                 if (bl && !entity.isPassenger() && entity.getBbWidth() < getBbWidth() && entity instanceof LivingEntity && AutoEnterRules.canAutoEnter(entity.getType())) {
@@ -652,7 +661,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         tickDamageParticles();
 
         // Automatic regeneration if requested
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             int t = Config.getInstance().regenerateHealthEveryNTicks;
             if (t > 0 && level().getGameTime() % t == 0) {
                 repair(0.05f / getDurability());
@@ -660,7 +669,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         }
 
         // Statistics tracking
-        if (!level().isClientSide && getControllingPassenger() instanceof Player player) {
+        if (!level().isClientSide() && getControllingPassenger() instanceof Player player) {
             double dist = getSpeedVector().length() * 100.0;
             player.awardStat(AircraftStats.DISTANCE_TOTAL, Mth.floor(dist + 0.5));
             player.awardStat(AircraftStats.TIME_IN_AIRCRAFT, 1);
@@ -668,7 +677,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     private void tickDamageParticles() {
-        if (level().isClientSide && random.nextFloat() > getHealth()) {
+        if (level().isClientSide() && random.nextFloat() > getHealth()) {
             // Damage particles
             List<AABB> shapes = getShapes();
             AABB shape = shapes.get(random.nextInt(shapes.size()));
@@ -702,7 +711,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         for (Entity entity : getPassengers()) {
             if (entity instanceof Player player && player.isLocalPlayer()) {
                 if ((useAirplaneControls() ? KeyBindings.throttleDown : KeyBindings.down).isDown() && onGround() && getDeltaMovement().length() < 0.01) {
-                    player.displayClientMessage(Component.translatable("mount.onboard", KeyBindings.dismount.getTranslatedKeyMessage()), true);
+                    player.sendOverlayMessage(Component.translatable("mount.onboard", KeyBindings.dismount.getTranslatedKeyMessage()));
                 }
 
                 if (Main.debouncingGetter.is(Main.Key.DISMOUNT)) {
@@ -711,7 +720,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
                         player.setJumping(false);
                     } else {
                         lastTriedToExit = tickCount;
-                        player.displayClientMessage(Component.translatable("immersive_aircraft.tried_dismount"), true);
+                        player.sendOverlayMessage(Component.translatable("immersive_aircraft.tried_dismount"));
                     }
                 }
 
@@ -772,7 +781,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
     @Override
     protected double getDefaultGravity() {
-        return 0.04f * (CompatUtil.isModLoaded("ad_astra") ? GravityApi.API.getGravity(level(), BlockPos.containing(getEyePosition())) : 1);
+        return 0.04f * (CompatUtil.isModLoaded("ad_astra") ? AdAstraGravity.get(level(), BlockPos.containing(getEyePosition())) : 1);
     }
 
     protected void updateController() {
@@ -801,7 +810,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         Vector4f worldPosition = transformPosition(transform, x, y, z);
         passenger.setPos(worldPosition.x, worldPosition.y, worldPosition.z);
 
-        if (adaptPlayerRotation && !(level().isClientSide && passenger instanceof Player player && player.isLocalPlayer() && MouseFlight.isEnabled(this))) {
+        if (adaptPlayerRotation && !(level().isClientSide() && passenger instanceof Player player && player.isLocalPlayer() && MouseFlight.isEnabled(this))) {
             passenger.setYRot(passenger.getYRot() + (getYRot() - yRotO));
             passenger.setYHeadRot(passenger.getYHeadRot() + (getYRot() - yRotO));
         }
@@ -866,7 +875,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         // A configured stance rotates the body without constraining the passenger's view.
         if (bodyYaw != 0.0f) return;
 
-        if (level().isClientSide && entity instanceof Player player && player.isLocalPlayer() && MouseFlight.isPiloting(this)) {
+        if (level().isClientSide() && entity instanceof Player player && player.isLocalPlayer() && MouseFlight.isPiloting(this)) {
             float headYaw = Mth.clamp(Mth.wrapDegrees(entity.getYRot() - getYRot()), -85.0f, 85.0f);
             entity.setYHeadRot(getYRot() + headYaw);
             return;
@@ -913,9 +922,9 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     @Override
-    public InteractionResult interact(@NotNull Player player, @NotNull InteractionHand hand) {
+    public InteractionResult interact(@NotNull Player player, @NotNull InteractionHand hand, @NotNull Vec3 location) {
         if (getHealth() < 1.0f && (player.isShiftKeyDown() || !Config.getInstance().requireShiftForRepair) && !hasPassenger(player)) {
-            if (!level().isClientSide) {
+            if (!level().isClientSide()) {
                 player.causeFoodExhaustion(Config.getInstance().repairExhaustion);
                 repair(Config.getInstance().repairSpeed);
 
@@ -928,7 +937,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
                 } else {
                     component.withStyle(ChatFormatting.GREEN);
                 }
-                player.displayClientMessage(component, true);
+                player.sendOverlayMessage(component);
 
                 level().playSound(null, getX(), getY(), getZ(), Sounds.REPAIR.get(), SoundSource.NEUTRAL, 1.0f, 0.7f + random.nextFloat() * 0.2f);
             } else {
@@ -947,13 +956,13 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
             return InteractionResult.CONSUME;
         }
         if (!isValidDimension()) {
-            player.displayClientMessage(Component.translatable("immersive_aircraft.invalid_dimension"), true);
+            player.sendOverlayMessage(Component.translatable("immersive_aircraft.invalid_dimension"));
             return InteractionResult.FAIL;
         }
         if (player.isSecondaryUseActive()) {
             return InteractionResult.PASS;
         }
-        if (!level().isClientSide) {
+        if (!level().isClientSide()) {
             return player.startRiding(this) ? InteractionResult.CONSUME : InteractionResult.PASS;
         }
         if (hasPassenger(player)) {
@@ -968,7 +977,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         super.move(movementType, movement);
 
         // Collision damage
-        if ((verticalCollision || horizontalCollision) && level().isClientSide) {
+        if ((verticalCollision || horizontalCollision) && level().isClientSide()) {
             double maxPossibleError = movement.length();
             double error = prediction.distanceTo(position());
             if (error <= maxPossibleError) {
@@ -1042,7 +1051,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
      * Server reads validate pilot ownership and expiry even before this vehicle's tick runs.
      */
     public PilotInput getPilotInput() {
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             if (getControllingPassenger() instanceof Player player && player.isLocalPlayer()) {
                 return localPilotInput;
             }
@@ -1055,7 +1064,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     public void receivePilotInput(ServerPlayer player, float x, float y, float z) {
-        if (level().isClientSide || player.getVehicle() != this || getControllingPassenger() != player
+        if (level().isClientSide() || player.getVehicle() != this || getControllingPassenger() != player
             || player.isRemoved() || !player.isAlive() || player.hasDisconnected()
             || !Float.isFinite(x) || !Float.isFinite(y) || !Float.isFinite(z)) {
             return;
@@ -1173,7 +1182,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     public boolean isValidDimension() {
-        return Config.getInstance().validDimensions.getOrDefault(this.level().dimension().location().toString(), true);
+        return Config.getInstance().validDimensions.getOrDefault(this.level().dimension().identifier().toString(), true);
     }
 
     protected AABB getOffsetBoundingBox(BoundingBoxDescriptor descriptor) {
@@ -1203,6 +1212,19 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
     public boolean isPilotCreative() {
         return getControllingPassenger() instanceof Player player && player.isCreative();
+    }
+
+    /**
+     * Any creative player aboard, regardless of seat. Used for the fuel exemption so that
+     * switching seats away from the pilot seat does not cut the engine of a fuel-less vehicle.
+     */
+    public boolean hasCreativeOccupant() {
+        for (Entity passenger : getPassengers()) {
+            if (passenger instanceof Player player && player.isCreative()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public double getZoom() {

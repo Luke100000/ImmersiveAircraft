@@ -66,7 +66,7 @@ public abstract class AirplaneEntity extends AircraftEntity {
         super.updateController();
 
         // engine control
-        float throttle = level().isClientSide ? AircraftInput.throttle() : -1;
+        float throttle = level().isClientSide() ? AircraftInput.throttle() : -1;
         float brake = Math.max(0, -movementY);
         // An idle controller must not reset a throttle set with the keyboard.
         if (throttle > 0 || throttle == 0 && previousThrottle > 0) {

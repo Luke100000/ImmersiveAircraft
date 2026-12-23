@@ -141,12 +141,12 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
         }
 
         // shutdown
-        if (!level().isClientSide && !isVehicle() && getEngineTarget() > 0) {
+        if (!level().isClientSide() && !isVehicle() && getEngineTarget() > 0) {
             setEngineTarget(0.0f);
         }
 
         // Engine sounds
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             engineSound += getEnginePower() * 0.25f;
             if (engineSound > 1.0f) {
                 engineSound--;
@@ -158,7 +158,7 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
         }
 
         // Fuel
-        if (fuel.length > 0 && !level().isClientSide) {
+        if (fuel.length > 0 && !level().isClientSide()) {
             consumeFuel(getFuelConsumption());
         }
 
@@ -172,14 +172,14 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
                     float utilization = getFuelUtilization();
                     if (utilization > 0 && isFuelLow()) {
                         if (lastFuelState != FuelState.LOW) {
-                            player.displayClientMessage(Component.translatable("immersive_aircraft." + getFuelType() + ".low"), true);
+                            player.sendOverlayMessage(Component.translatable("immersive_aircraft." + getFuelType() + ".low"));
                             lastFuelState = FuelState.LOW;
                         }
                     } else if (utilization > 0) {
                         lastFuelState = FuelState.FUELED;
                     } else {
                         if (lastFuelState != FuelState.EMPTY) {
-                            player.displayClientMessage(Component.translatable("immersive_aircraft." + getFuelType() + "." + (lastFuelState == FuelState.FUELED ? "out" : "none")), true);
+                            player.sendOverlayMessage(Component.translatable("immersive_aircraft." + getFuelType() + "." + (lastFuelState == FuelState.FUELED ? "out" : "none")));
                             lastFuelState = FuelState.EMPTY;
                         }
                     }
@@ -239,11 +239,11 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
     }
 
     public boolean isFuelLow() {
-        if (!Config.getInstance().burnFuelInCreative && isPilotCreative()) {
+        if (!Config.getInstance().burnFuelInCreative && hasCreativeOccupant()) {
             return false;
         }
 
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             return entityData.get(LOW_ON_FUEL);
         } else {
             boolean low = true;
@@ -308,7 +308,7 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
 
     public void setEngineTarget(float engineTarget) {
         if (getFuelUtilization() > 0 || engineTarget == 0) {
-            if (level().isClientSide) {
+            if (level().isClientSide()) {
                 if (isLocalInstanceAuthoritative() && getEngineTarget() != engineTarget) {
                     NetworkHandler.sendToServer(new EnginePowerMessage(engineTarget));
                 }
@@ -324,13 +324,13 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
         if (Config.getInstance().fuelConsumption == 0) {
             return 1.0f;
         }
-        if (!Config.getInstance().burnFuelInCreative && isPilotCreative()) {
+        if (!Config.getInstance().burnFuelInCreative && hasCreativeOccupant()) {
             return 1.0f;
         }
         if (fuel.length == 0) {
             return 1.0f;
         }
-        if (level().isClientSide) {
+        if (level().isClientSide()) {
             return entityData.get(UTILIZATION);
         } else {
             int running = 0;
@@ -346,7 +346,7 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
     }
 
     public void emitSmokeParticle(float x, float y, float z, float nx, float ny, float nz) {
-        if (!isWithinParticleRange() || !level().isClientSide) {
+        if (!isWithinParticleRange() || !level().isClientSide()) {
             return;
         }
 

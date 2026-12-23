@@ -9,10 +9,10 @@ import immersive_aircraft.resources.BBModelLoader;
 import immersive_aircraft.resources.bbmodel.BBAnimationVariables;
 import immersive_aircraft.resources.bbmodel.BBModel;
 import immersive_aircraft.resources.bbmodel.BBObject;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
@@ -24,11 +24,11 @@ public abstract class VehicleEntityRenderer<T extends VehicleEntity> extends Imm
 
     protected abstract ModelPartRenderHandler<T> getModel(T entity);
 
-    protected abstract ResourceLocation getModelId();
+    protected abstract Identifier getModelId();
 
 
     @Override
-    protected void renderImmersive(T entity, float yaw, float tickDelta, PoseStack matrixStack, MultiBufferSource vertexConsumerProvider, int light) {
+    protected void renderImmersive(T entity, float yaw, float tickDelta, PoseStack matrixStack, SubmitNodeCollector vertexConsumerProvider, int light) {
         PoseStack.Pose peek = matrixStack.last();
 
         matrixStack.pushPose();
@@ -44,7 +44,7 @@ public abstract class VehicleEntityRenderer<T extends VehicleEntity> extends Imm
         matrixStack.popPose();
     }
 
-    public void renderLocal(T entity, float yaw, float tickDelta, PoseStack matrixStack, PoseStack.Pose peek, MultiBufferSource vertexConsumerProvider, int light) {
+    public void renderLocal(T entity, float yaw, float tickDelta, PoseStack matrixStack, PoseStack.Pose peek, SubmitNodeCollector vertexConsumerProvider, int light) {
         //Wobble
         float h = (float) entity.getHurtTime() - tickDelta;
         float j = entity.getDamage() - tickDelta;
@@ -71,11 +71,11 @@ public abstract class VehicleEntityRenderer<T extends VehicleEntity> extends Imm
         }
     }
 
-    public void renderOptionalObject(String name, BBModel model, MultiBufferSource vertexConsumerProvider, T entity, PoseStack matrixStack, int light, float time) {
+    public void renderOptionalObject(String name, BBModel model, SubmitNodeCollector vertexConsumerProvider, T entity, PoseStack matrixStack, int light, float time) {
         renderOptionalObject(name, model, vertexConsumerProvider, entity, matrixStack, light, time, 1.0f, 1.0f, 1.0f, 1.0f);
     }
 
-    public void renderOptionalObject(String name, BBModel model, MultiBufferSource vertexConsumerProvider, T entity, PoseStack matrixStack, int light, float time, float red, float green, float blue, float alpha) {
+    public void renderOptionalObject(String name, BBModel model, SubmitNodeCollector vertexConsumerProvider, T entity, PoseStack matrixStack, int light, float time, float red, float green, float blue, float alpha) {
         BBObject object = model.objectsByName.get(name);
         if (object != null) {
             BBModelRenderer.renderObject(model, object, matrixStack, vertexConsumerProvider, light, time, entity, null, red, green, blue, alpha);
@@ -95,9 +95,9 @@ public abstract class VehicleEntityRenderer<T extends VehicleEntity> extends Imm
         return 1.0;
     }
 
-    private static final ResourceLocation TEXTURE = ResourceLocation.parse("invalid");
+    private static final Identifier TEXTURE = Identifier.parse("invalid");
 
-    public ResourceLocation getTextureLocation(@NotNull T aircraft) {
+    public Identifier getTextureLocation(@NotNull T aircraft) {
         return TEXTURE;
     }
 }
