@@ -19,4 +19,10 @@ public class ServerGamePacketListenerImplMixin {
         }
         return bounds;
     }
+
+    @ModifyArg(method = "handleAttack", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/server/level/ServerPlayer;isWithinAttackRange(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/AABB;D)Z"), index = 1)
+    private AABB immersiveAircraft$getAttackBoundingBox(AABB bounds, @Local Entity entity) {
+        return immersiveAircraft$getInteractionBoundingBox(bounds, entity);
+    }
 }
