@@ -28,9 +28,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3f;
-import org.joml.Matrix4f;
 import org.joml.Vector3f;
-import org.joml.Vector4f;
 
 import java.util.EnumMap;
 import java.util.List;
@@ -257,6 +255,7 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
 
     private void refuel(int i) {
         List<SlotDescription> slots = getInventoryDescription().getSlots(VehicleInventoryDescription.BOILER);
+        boolean restocked = false;
         while (fuel[i] <= TARGET_FUEL && i < slots.size()) {
             int slot = slots.get(i).index();
             ItemStack stack = getInventory().getItem(slot);
@@ -272,14 +271,39 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
                 time = CobaltFuelRegistry.INSTANCE.refuelFluid(getInventory(), slot);
             }
             if (time <= 0) {
-                break;
+                // Never twice in a row, a container refusing to drain would be swapped forever
+                if (restocked || !restock(slot)) {
+                    break;
+                }
+                restocked = true;
+                continue;
             }
+            restocked = false;
             fuel[i] += time;
 
             if (getControllingPassenger() instanceof ServerPlayer player) {
                 player.awardStat(AircraftStats.FUEL_BURNED, time);
             }
         }
+    }
+
+    // Swaps with the spent boiler content, so empty buckets and tanks end up in the inventory
+    private boolean restock(int boilerSlot) {
+        Config config = Config.getInstance();
+        if (!config.autoRefuel || config.fuelConsumption == 0 || !config.burnFuelInCreative && isPilotCreative()) {
+            return false;
+        }
+
+        for (SlotDescription slot : getInventoryDescription().getSlots(VehicleInventoryDescription.INVENTORY)) {
+            ItemStack stack = getInventory().getItem(slot.index());
+            // Fluid containers can only be drained when not stacked
+            if (Utils.getItemFuelTime(stack) > 0 || stack.getCount() == 1 && Utils.getFuelTime(stack) > 0) {
+                getInventory().setItem(slot.index(), getInventory().getItem(boilerSlot));
+                getInventory().setItem(boilerSlot, stack);
+                return true;
+            }
+        }
+        return false;
     }
 
     private void refuel() {
@@ -340,13 +364,12 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
             return;
         }
 
-        Matrix4f transform = getVehicleTransform();
         Matrix3f normalTransform = getVehicleNormalTransform();
 
         float power = getEnginePower();
         if (power > 0.05) {
             for (int i = 0; i < 1 + engineSpinUpStrength * 4; i++) {
-                Vector4f p = transformPosition(transform, x, y, z);
+                Vec3 p = transformToWorld(x, y, z);
                 Vector3f vel = transformVector(normalTransform, nx, ny, nz);
                 Vec3 velocity = getDeltaMovement();
                 if (random.nextFloat() < engineSpinUpStrength * 0.1) {

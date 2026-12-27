@@ -6,6 +6,7 @@ import immersive_aircraft.Main;
 import immersive_aircraft.cobalt.network.Message;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 
 public class FireResponse extends Message {
     public final double x, y, z;
@@ -21,9 +22,13 @@ public class FireResponse extends Message {
     }
 
     public FireResponse(Vector4f position, Vector3f direction) {
-        x = position.x();
-        y = position.y();
-        z = position.z();
+        this(new Vec3(position.x, position.y, position.z), direction);
+    }
+
+    public FireResponse(Vec3 position, Vector3f direction) {
+        x = position.x;
+        y = position.y;
+        z = position.z;
         vx = direction.x();
         vy = direction.y();
         vz = direction.z();

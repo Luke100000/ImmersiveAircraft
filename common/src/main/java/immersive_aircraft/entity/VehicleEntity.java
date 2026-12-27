@@ -769,7 +769,6 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         PassengerPositionDescriptor passengerPosition = getPassengerPosition(passenger);
         if (passengerPosition == null) return;
 
-        Matrix4f transform = getVehicleTransform();
         float x = passengerPosition.x();
         float y = passengerPosition.y();
         float z = passengerPosition.z();
@@ -780,7 +779,7 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         y -= (float) attachmentPoint.y;
         z -= (float) attachmentPoint.z;
 
-        Vector4f worldPosition = transformPosition(transform, x, y, z);
+        Vec3 worldPosition = transformToWorld(x, y, z);
         passenger.setPos(worldPosition.x, worldPosition.y, worldPosition.z);
 
         if (adaptPlayerRotation && !(level().isClientSide() && passenger instanceof Player player && player.isLocalPlayer() && MouseFlight.isEnabled(this))) {
@@ -1084,6 +1083,12 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
     protected Vector4f transformPosition(Matrix4f transform, float x, float y, float z) {
         return transform.transform(new Vector4f(x, y, z, 1));
+    }
+
+    public Vec3 transformToWorld(float x, float y, float z) {
+        // Rotate the offset locally before adding the double-precision world position.
+        Vector3f offset = transformVector(x, y, z);
+        return position().add(offset.x, offset.y, offset.z);
     }
 
     protected Vector3f transformVector(float x, float y, float z) {

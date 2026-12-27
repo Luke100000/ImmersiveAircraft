@@ -2,13 +2,17 @@ package immersive_aircraft.entity;
 
 import immersive_aircraft.Items;
 import immersive_aircraft.Sounds;
+import immersive_aircraft.entity.misc.PassengerPositionDescriptor;
 import immersive_aircraft.item.upgrade.VehicleStat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 public class QuadrocopterEntity extends Rotorcraft {
@@ -35,6 +39,38 @@ public class QuadrocopterEntity extends Rotorcraft {
     @Override
     protected float getVehicleGravity() {
         return wasTouchingWater ? 0.04f : (1.0f - getEnginePower()) * super.getVehicleGravity();
+    }
+
+    @Override
+    public void move(@NotNull MoverType movementType, @NotNull Vec3 movement) {
+        Entity rider = getFirstPassenger();
+        PassengerPositionDescriptor seat = rider == null ? null : getPassengerPosition(rider);
+        if (seat == null || noPhysics) {
+            super.move(movementType, movement);
+            return;
+        }
+
+        // Not rotated, pitching against a ceiling would raise the box into it, the margin covers the seat doing so
+        double height = seat.y() - rider.getVehicleAttachmentPoint(this).y + rider.getBbHeight() + 0.05;
+        AABB hull = getBoundingBox();
+        if (height <= hull.getYsize()) {
+            super.move(movementType, movement);
+            return;
+        }
+
+        // Collision ignores already overlapped blocks, e.g., after mounting below a low ceiling, so do not rise into them
+        AABB headroom = hull.setMaxY(hull.minY + height);
+        if (movement.y > 0 && level().getBlockCollisions(this, headroom.setMinY(hull.maxY)).iterator().hasNext()) {
+            movement = new Vec3(movement.x, 0, movement.z);
+        }
+
+        Vec3 start = position();
+        setBoundingBox(headroom);
+        try {
+            super.move(movementType, movement);
+        } finally {
+            setBoundingBox(hull.move(position().subtract(start)));
+        }
     }
 
     @Override
