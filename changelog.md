@@ -5,6 +5,7 @@
 * Fixed passengers, bullets, particles, and trails jittering far from the world origin
 * Fixed a mixin conflict with Flashback Studio
 * Fixed hits and right clicks on outer aircraft hitboxes being ignored
+* Fixed aircraft trails being invisible
 
 # 1.7.0
 
