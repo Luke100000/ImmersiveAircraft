@@ -1,3 +1,11 @@
+# 1.8.0
+
+* Added "autoRefuel"
+* Fixed quadrocopter passengers clipping into ceilings
+* Fixed passengers, bullets, particles, and trails jittering far from the world origin
+* Fixed a mixin conflict with Flashback Studio
+* Fixed hits on outer aircraft hitboxes being ignored
+
 # 1.7.0
 
 * You can now switch seats with ctrl + 0-9

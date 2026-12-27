@@ -93,6 +93,9 @@ public final class Config extends JsonConfig {
     @BooleanConfigEntry(true)
     public boolean acceptVanillaFuel;
 
+    @BooleanConfigEntry(false)
+    public boolean autoRefuel;
+
     @BooleanConfigEntry(true)
     public boolean useCustomKeybindSystem;
 
