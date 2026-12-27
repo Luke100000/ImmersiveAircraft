@@ -1,3 +1,8 @@
+# 1.8.1
+
+* Added support for Controlify 4, fixing a crash with a connected controller
+* Controlify 3 is no longer supported
+
 # 1.8.0
 
 * Added "autoRefuel"
