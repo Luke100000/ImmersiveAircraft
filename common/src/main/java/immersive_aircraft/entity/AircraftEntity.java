@@ -56,7 +56,7 @@ public abstract class AircraftEntity extends EngineVehicle {
         Vector4f p1 = mulXVec(t, trail.size());
 
         float trailStrength = Math.max(0.0f, Math.min(1.0f, getBaseTrailWidth(t, index, trail)));
-        getTrails().get(index).add(p0, p1, trailStrength);
+        getTrails().get(index).add(position().add(p0.x, p0.y, p0.z), position().add(p1.x, p1.y, p1.z), trailStrength);
     }
 
     private Vector4f mulXVec(Matrix4fc mat, float x) {
@@ -86,7 +86,7 @@ public abstract class AircraftEntity extends EngineVehicle {
         // Trails
         List<TrailDescriptor> trailDescriptors = getVehicleData().getTrails();
         if (!trailDescriptors.isEmpty()) {
-            Matrix4f vehicleTransform = getVehicleTransform();
+            Matrix4f vehicleTransform = new Matrix4f(getVehicleNormalTransform());
             for (int i = 0; i < trailDescriptors.size(); i++) {
                 TrailDescriptor trail = trailDescriptors.get(i);
                 recordTrail(vehicleTransform, i, trail);

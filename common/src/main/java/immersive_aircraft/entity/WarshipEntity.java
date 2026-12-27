@@ -107,7 +107,7 @@ public class WarshipEntity extends AirshipEntity {
             y -= (float) attachmentPoint.y;
             z -= (float) attachmentPoint.z;
 
-            Vec3 worldPosition = transformPassengerPosition(x, y, z);
+            Vec3 worldPosition = transformToWorld(x, y, z);
             positionUpdater.accept(passenger, worldPosition.x, worldPosition.y, worldPosition.z);
             copyEntityData(passenger);
         } else {

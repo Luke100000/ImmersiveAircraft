@@ -26,9 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix3f;
-import org.joml.Matrix4f;
 import org.joml.Vector3f;
-import org.joml.Vector4f;
 
 import java.util.EnumMap;
 import java.util.List;
@@ -349,13 +347,12 @@ public abstract class EngineVehicle extends InventoryVehicleEntity {
             return;
         }
 
-        Matrix4f transform = getVehicleTransform();
         Matrix3f normalTransform = getVehicleNormalTransform();
 
         float power = getEnginePower();
         if (power > 0.05) {
             for (int i = 0; i < 1 + engineSpinUpStrength * 4; i++) {
-                Vector4f p = transformPosition(transform, x, y, z);
+                Vec3 p = transformToWorld(x, y, z);
                 Vector3f vel = transformVector(normalTransform, nx, ny, nz);
                 Vec3 velocity = getDeltaMovement();
                 if (random.nextFloat() < engineSpinUpStrength * 0.1) {

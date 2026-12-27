@@ -45,20 +45,25 @@ public abstract class BulletWeapon extends Weapon {
 
     public void fire(Vector3f direction) {
         // Calculate the position of the barrel
-        Vector4f position = getBarrelOffset();
+        Vector4f offset = getBarrelOffset();
         VehicleEntity entity = getEntity();
-        position.mul(getMount().transform());
-        position.mul(entity.getVehicleTransform());
+        offset.mul(getMount().transform());
 
         Vec3 speed = entity.getSpeedVector();
 
         // Offset the position by the barrel length
         float barrelLength = getBarrelLength();
-        position.add(direction.x() * barrelLength, direction.y() * barrelLength, direction.z() * barrelLength, 0.0f);
+        Vec3 position = entity.transformToWorld(offset.x, offset.y, offset.z)
+                .add(direction.x() * barrelLength, direction.y() * barrelLength, direction.z() * barrelLength);
+
+        // getBullet() only takes floats, so restore the precision lost far from the origin afterward
+        Vector4f rounded = new Vector4f((float) position.x, (float) position.y, (float) position.z, 1.0f);
+        Vec3 lost = position.subtract(rounded.x, rounded.y, rounded.z);
 
         // Spawn bullets
         for (int i = 0; i < getBulletCount(); i++) {
-            Entity bullet = getBullet(position, direction);
+            Entity bullet = getBullet(rounded, direction);
+            bullet.moveTo(bullet.position().add(lost));
             bullet.setDeltaMovement(bullet.getDeltaMovement().add(speed));
             entity.level().addFreshEntity(bullet);
         }
