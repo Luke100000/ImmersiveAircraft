@@ -5,7 +5,6 @@ import immersive_aircraft.util.Utils;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -15,20 +14,8 @@ import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 public class CobaltFuelRegistryImpl extends CobaltFuelRegistry {
-    private static volatile FuelValues fuelValues;
-
     public CobaltFuelRegistryImpl() {
         INSTANCE = this;
-    }
-
-    public static void setFuelValues(FuelValues values) {
-        fuelValues = values;
-    }
-
-    @Override
-    public int get(ItemStack stack) {
-        FuelValues values = fuelValues;
-        return values == null ? 0 : stack.getBurnTime(null, values);
     }
 
     @Override

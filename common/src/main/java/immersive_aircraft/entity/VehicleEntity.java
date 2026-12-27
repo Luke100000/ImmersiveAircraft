@@ -24,6 +24,7 @@ import immersive_aircraft.util.InterpolatedFloat;
 import net.minecraft.util.BlockUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.PositionAndRotation;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -89,7 +90,6 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
     protected static final EntityDataAccessor<Integer> BOOST = SynchedEntityData.defineId(VehicleEntity.class, EntityDataSerializers.INT);
 
-    private final InterpolationHandler interpolation = new InterpolationHandler(this, 10);
     protected int lastTriedToExit;
 
     protected float movementX;
@@ -535,8 +535,8 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     @Override
-    public InterpolationHandler getInterpolation() {
-        return interpolation;
+    protected InterpolationHandler createInterpolationHandler() {
+        return LinearInterpolationHandler.create(this, 10);
     }
 
     protected boolean useAirplaneControls() {
@@ -557,10 +557,11 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
         }
 
         if (pilot != previousPilot) {
-            if (pilot instanceof Player player && player.isLocalPlayer() && interpolation.hasActiveInterpolation()) {
-                setPos(interpolation.position());
-                setRot(interpolation.yRot(), interpolation.xRot());
-                interpolation.cancel();
+            if (pilot instanceof Player player && player.isLocalPlayer() && getInterpolation().hasActiveInterpolation()) {
+                PositionAndRotation target = getInterpolation().target();
+                setPos(target.position());
+                setRot(target.yRot(), target.xRot());
+                getInterpolation().cancel();
             }
             setInputs(0, 0, 0);
             pressingInterpolatedX.reset(0);
@@ -743,10 +744,8 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
 
     private void handleClientSync() {
         if (isLocalInstanceAuthoritative()) {
-            interpolation.cancel();
+            getInterpolation().cancel();
             syncPacketPositionCodec(getX(), getY(), getZ());
-        } else {
-            interpolation.interpolate();
         }
     }
 

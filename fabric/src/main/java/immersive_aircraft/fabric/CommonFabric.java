@@ -2,6 +2,7 @@ package immersive_aircraft.fabric;
 
 import immersive_aircraft.*;
 import immersive_aircraft.cobalt.network.NetworkHandler;
+import immersive_aircraft.cobalt.registration.CobaltFuelRegistry;
 import immersive_aircraft.entity.misc.VehicleDataSerializers;
 import immersive_aircraft.fabric.cobalt.network.NetworkHandlerImpl;
 import immersive_aircraft.fabric.cobalt.registration.CobaltFuelRegistryImpl;
@@ -50,15 +51,14 @@ public final class CommonFabric implements ModInitializer {
 
         // Register event for syncing aircraft upgrades.
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(this::onSyncDatapack);
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> CobaltFuelRegistryImpl.setFuelValues(server.overworld().fuelValues()));
-        ServerLifecycleEvents.SERVER_STOPPED.register(server -> CobaltFuelRegistryImpl.setFuelValues(null));
+        ServerLifecycleEvents.SERVER_STARTED.register(CobaltFuelRegistry::setServer);
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> CobaltFuelRegistry.setServer(null));
     }
 
     /**
      * Send sync packets for upgrades when datapack is reloaded.
      */
     private void onSyncDatapack(ServerPlayer player, boolean joined) {
-        CobaltFuelRegistryImpl.setFuelValues(player.level().fuelValues());
         NetworkHandler.sendToPlayer(new VehicleUpgradesMessage(), player);
         NetworkHandler.sendToPlayer(new AircraftDataMessage(), player);
     }

@@ -7,12 +7,10 @@ import immersive_aircraft.WeaponRendererRegistry;
 import immersive_aircraft.client.AircraftInput;
 import immersive_aircraft.client.KeyBindings;
 import immersive_aircraft.neoforge.cobalt.network.NetworkHandlerImpl;
-import immersive_aircraft.neoforge.cobalt.registration.CobaltFuelRegistryImpl;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -28,8 +26,6 @@ public final class ClientNeoForge {
         modEventBus.addListener(NeoForgeOverlayRenderer::registerGuiOverlays);
         networkHandler.registerClientPayloads(modEventBus);
         NeoForge.EVENT_BUS.addListener(ClientNeoForge::onClientStart);
-        NeoForge.EVENT_BUS.addListener(ClientNeoForge::onClientLogin);
-        NeoForge.EVENT_BUS.addListener(ClientNeoForge::onClientLogout);
     }
 
     @SubscribeEvent
@@ -58,15 +54,5 @@ public final class ClientNeoForge {
         }
 
         ClientMain.tick();
-    }
-
-    @SubscribeEvent
-    public static void onClientLogin(ClientPlayerNetworkEvent.LoggingIn event) {
-        CobaltFuelRegistryImpl.setFuelValues(event.getPlayer().level().fuelValues());
-    }
-
-    @SubscribeEvent
-    public static void onClientLogout(ClientPlayerNetworkEvent.LoggingOut event) {
-        CobaltFuelRegistryImpl.setFuelValues(null);
     }
 }

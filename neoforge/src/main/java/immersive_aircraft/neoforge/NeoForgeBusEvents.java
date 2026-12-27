@@ -2,11 +2,11 @@ package immersive_aircraft.neoforge;
 
 import immersive_aircraft.Main;
 import immersive_aircraft.cobalt.network.NetworkHandler;
+import immersive_aircraft.cobalt.registration.CobaltFuelRegistry;
 import immersive_aircraft.entity.VehicleEntity;
 import immersive_aircraft.item.upgrade.VehicleStat;
 import immersive_aircraft.item.upgrade.VehicleUpgrade;
 import immersive_aircraft.item.upgrade.VehicleUpgradeRegistry;
-import immersive_aircraft.neoforge.cobalt.registration.CobaltFuelRegistryImpl;
 import immersive_aircraft.neoforge.cobalt.registration.RegistrationImpl.DataLoaderRegister;
 import immersive_aircraft.network.s2c.AircraftDataMessage;
 import immersive_aircraft.network.s2c.VehicleUpgradesMessage;
@@ -54,17 +54,16 @@ public class NeoForgeBusEvents {
 
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
-        CobaltFuelRegistryImpl.setFuelValues(event.getServer().overworld().fuelValues());
+        CobaltFuelRegistry.setServer(event.getServer());
     }
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
-        CobaltFuelRegistryImpl.setFuelValues(null);
+        CobaltFuelRegistry.setServer(null);
     }
 
     @SubscribeEvent
     public static void onDatapackSync(OnDatapackSyncEvent event) {
-        CobaltFuelRegistryImpl.setFuelValues(event.getPlayerList().getServer().overworld().fuelValues());
         if (event.getPlayer() != null) {
             NetworkHandler.sendToPlayer(new VehicleUpgradesMessage(), event.getPlayer());
             NetworkHandler.sendToPlayer(new AircraftDataMessage(), event.getPlayer());

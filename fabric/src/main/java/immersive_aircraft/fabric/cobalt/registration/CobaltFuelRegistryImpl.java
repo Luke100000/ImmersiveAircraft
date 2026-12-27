@@ -11,23 +11,10 @@ import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.FuelValues;
 
 public class CobaltFuelRegistryImpl extends CobaltFuelRegistry {
-    private static volatile FuelValues fuelValues;
-
     public CobaltFuelRegistryImpl() {
         INSTANCE = this;
-    }
-
-    public static void setFuelValues(FuelValues values) {
-        fuelValues = values;
-    }
-
-    @Override
-    public int get(ItemStack stack) {
-        FuelValues values = fuelValues;
-        return values == null ? 0 : values.burnDuration(stack);
     }
 
     @Override

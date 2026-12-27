@@ -9,6 +9,8 @@ dependencies {
     controllers.values().each { library ->
         add("compileOnly", library) { transitive false }
     }
+    // The MidnightControls integration reads GLFW types, which Minecraft no longer ships
+    add("compileOnly", "org.lwjgl:lwjgl-glfw:3.4.1") { transitive false }
 }
 
 def selected = rootProject.controller_mod

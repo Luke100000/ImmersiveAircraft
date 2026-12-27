@@ -79,6 +79,11 @@ public class DeferredRenderBuffer {
         }
 
         @Override
+        public VertexConsumer setUv3(float u, float v) {
+            return this;
+        }
+
+        @Override
         public VertexConsumer setNormal(float x, float y, float z) {
             if (current != null) {
                 current.normalX = x;
