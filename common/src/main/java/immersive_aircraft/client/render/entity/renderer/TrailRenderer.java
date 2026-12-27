@@ -33,8 +33,9 @@ public class TrailRenderer {
             int pre = ((i + trail.lastIndex - 1) % trail.size) * 7;
             int index = ((i + trail.lastIndex) % trail.size) * 7;
 
-            float a1 = (1.0f - (float) i / trail.size) * (float) trail.buffer[pre + 6];
-            float a2 = i == (trail.size - 1) ? 0.0f : (1.0f - ((float) i + 1.0f) / trail.size) * (float) trail.buffer[index + 6];
+            // Runs from the oldest to the newest point, so the trail fades out away from the aircraft
+            float a1 = (float) i / trail.size * (float) trail.buffer[pre + 6];
+            float a2 = i == (trail.size - 1) ? 0.0f : ((float) i + 1.0f) / trail.size * (float) trail.buffer[index + 6];
 
             vertex(trail, lineVertexConsumer, matrix, 0, 0, pre, pos, a1, light);
             vertex(trail, lineVertexConsumer, matrix, 0, 1, pre + 3, pos, a1, light);
