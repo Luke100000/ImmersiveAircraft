@@ -1,0 +1,6 @@
+{
+  "defaults": {
+    "controlify_modded:key.immersive_aircraft.boost": ["controlify:button/left_stick"],
+    "controlify_modded:key.immersive_aircraft.dismount": ["controlify:button/east"]
+  }
+}
