@@ -95,8 +95,6 @@ public class WarshipEntity extends AirshipEntity {
     public void positionRider(@NotNull Entity passenger, @NotNull MoveFunction positionUpdater) {
         if (!hasPassenger(passenger)) return;
 
-        Matrix4f transform = getVehicleTransform();
-
         if (isTurretGunner(passenger)) {
             Vector3f position = getGunnerPosition();
 
@@ -109,7 +107,7 @@ public class WarshipEntity extends AirshipEntity {
             y -= (float) attachmentPoint.y;
             z -= (float) attachmentPoint.z;
 
-            Vector4f worldPosition = transformPosition(transform, x, y, z);
+            Vec3 worldPosition = transformPassengerPosition(x, y, z);
             positionUpdater.accept(passenger, worldPosition.x, worldPosition.y, worldPosition.z);
             copyEntityData(passenger);
         } else {
