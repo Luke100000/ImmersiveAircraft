@@ -4,7 +4,7 @@
 * Fixed quadrocopter passengers clipping into ceilings
 * Fixed passengers, bullets, particles, and trails jittering far from the world origin
 * Fixed a mixin conflict with Flashback Studio
-* Fixed hits on outer aircraft hitboxes being ignored
+* Fixed hits and right clicks on outer aircraft hitboxes being ignored
 
 # 1.7.0
 
