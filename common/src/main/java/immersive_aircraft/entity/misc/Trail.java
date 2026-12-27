@@ -2,6 +2,7 @@ package immersive_aircraft.entity.misc;
 
 import immersive_aircraft.config.Config;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector4f;
 
 public class Trail {
     public final double[] buffer;
@@ -19,6 +20,10 @@ public class Trail {
         buffer = new double[7 * length];
         size = length;
         this.gray = gray;
+    }
+
+    public void add(Vector4f first, Vector4f second, float alpha) {
+        add(new Vec3(first.x, first.y, first.z), new Vec3(second.x, second.y, second.z), alpha);
     }
 
     public void add(Vec3 first, Vec3 second, float alpha) {

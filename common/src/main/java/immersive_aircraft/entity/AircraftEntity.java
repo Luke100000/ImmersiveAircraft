@@ -55,7 +55,9 @@ public abstract class AircraftEntity extends EngineVehicle {
         Vector4f p0 = mulXVec(t, -trail.size());
         Vector4f p1 = mulXVec(t, trail.size());
 
-        float trailStrength = Math.max(0.0f, Math.min(1.0f, getBaseTrailWidth(t, index, trail)));
+        // Addons expect the matrix in world space
+        Matrix4f world = new Matrix4f().translation(position().toVector3f()).mul(t);
+        float trailStrength = Math.clamp(getBaseTrailWidth(world, index, trail), 0.0f, 1.0f);
         getTrails().get(index).add(position().add(p0.x, p0.y, p0.z), position().add(p1.x, p1.y, p1.z), trailStrength);
     }
 
