@@ -50,20 +50,22 @@ public class QuadrocopterEntity extends Rotorcraft {
             return;
         }
 
-        Vec3 attachment = rider.getVehicleAttachmentPoint(this);
-        Vector3f seatOffset = transformVector(seat.x() - (float) attachment.x,
-                seat.y() - (float) attachment.y, seat.z() - (float) attachment.z);
-        Vec3 start = position();
+        // Not rotated, pitching against a ceiling would raise the box into it, the margin covers the seat doing so
+        double height = seat.y() - rider.getVehicleAttachmentPoint(this).y + rider.getBbHeight() + 0.05;
         AABB hull = getBoundingBox();
-        double riderTop = start.y + seatOffset.y + rider.getBbHeight();
-        if (riderTop <= hull.maxY) {
+        if (height <= hull.getYsize()) {
             super.move(movementType, movement);
             return;
         }
 
-        // Leave room for rounding when the rider is positioned after the collision check.
-        double riderClearance = riderTop + 2.0 * Math.ulp((float) riderTop);
-        setBoundingBox(new AABB(hull.minX, hull.minY, hull.minZ, hull.maxX, riderClearance, hull.maxZ));
+        // Collision ignores already overlapped blocks, e.g., after mounting below a low ceiling, so do not rise into them
+        AABB headroom = hull.setMaxY(hull.minY + height);
+        if (movement.y > 0 && level().getBlockCollisions(this, headroom.setMinY(hull.maxY)).iterator().hasNext()) {
+            movement = new Vec3(movement.x, 0, movement.z);
+        }
+
+        Vec3 start = position();
+        setBoundingBox(headroom);
         try {
             super.move(movementType, movement);
         } finally {
