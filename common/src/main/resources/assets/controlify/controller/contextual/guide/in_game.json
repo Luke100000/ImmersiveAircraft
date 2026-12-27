@@ -169,6 +169,12 @@
       "then": {"translate": "key.immersive_aircraft.multi_control_down"}
     },
     {
+      "for": "controlify:toggle_sneak",
+      "where": "right",
+      "if": {"all_of": ["immersive_aircraft:key.immersive_aircraft.control_down/toggle"]},
+      "then": {"translate": "key.immersive_aircraft.multi_control_down"}
+    },
+    {
       "for": "controlify_modded:key.immersive_aircraft.multi_control_throttle_down",
       "where": "right",
       "if": {"all_of": ["immersive_aircraft:key.immersive_aircraft.control_throttle_down"]},
@@ -184,6 +190,12 @@
       "for": "controlify:sneak",
       "where": "right",
       "if": {"all_of": ["immersive_aircraft:key.immersive_aircraft.control_throttle_down/fallback"]},
+      "then": {"translate": "key.immersive_aircraft.multi_control_throttle_down"}
+    },
+    {
+      "for": "controlify:toggle_sneak",
+      "where": "right",
+      "if": {"all_of": ["immersive_aircraft:key.immersive_aircraft.control_throttle_down/toggle"]},
       "then": {"translate": "key.immersive_aircraft.multi_control_throttle_down"}
     },
     {
