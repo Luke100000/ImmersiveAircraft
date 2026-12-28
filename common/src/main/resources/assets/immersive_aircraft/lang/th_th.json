@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "ความเสียหายจากการชน.",
   "option.immersive_aircraft.burnFuelInCreative": "เผาเชื้อเพลิงในโหมดสร้างสรรค์.",
   "option.immersive_aircraft.acceptVanillaFuel": "ยอมรับเชื้อเพลิงแบบวานิลลา.",
+  "option.immersive_aircraft.autoRefuel": "เติมเชื้อเพลิงใดก็ได้จากคลังสินค้าลงในหม้อต้ม",
   "option.immersive_aircraft.useCustomKeybindSystem": "ใช้การตั้งค่าคีย์หลายปุ่ม อาจทำให้โมดบางตัวเสียหาย.",
   "option.immersive_aircraft.showHotbarEngineGauge": "แสดงเกจเครื่องยนต์เหนือแถบร้อน",
   "option.immersive_aircraft.enableCrashExplosion": "เปิดใช้งานการระเบิด",
