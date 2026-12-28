@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Հետագիծ վնասվածք։",
   "option.immersive_aircraft.burnFuelInCreative": "Վառել բենզինը ստեղծագործական módում։",
   "option.immersive_aircraft.acceptVanillaFuel": "Ընդունեք վանիլային բենզին։",
+  "option.immersive_aircraft.autoRefuel": "Լրացրեք կաթսան ցանկացած վառելիքով պաշարներից։",
   "option.immersive_aircraft.useCustomKeybindSystem": "Օգտագործեք բազմակի բանաձևեր, կարող է կոտրել որոշ մոդեր։",
   "option.immersive_aircraft.showHotbarEngineGauge": "Ձայնում բաժանորդային ցուցադրեք շիթը։",
   "option.immersive_aircraft.enableCrashExplosion": "Միացրեք պայթյունը։",
