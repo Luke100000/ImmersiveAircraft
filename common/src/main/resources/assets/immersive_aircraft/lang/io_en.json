@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Kolizion dano.",
   "option.immersive_aircraft.burnFuelInCreative": "Burnar fuel en creative modo.",
   "option.immersive_aircraft.acceptVanillaFuel": "Acceptar vanilla fuel.",
+  "option.immersive_aircraft.autoRefuel": "Refill the boiler with any fuel from the inventory.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Usar multi-keybindings, povas romper ciertos mods.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Renderi la motorgaujo super la hotbar.",
   "option.immersive_aircraft.enableCrashExplosion": "Aktive esplosione.",
