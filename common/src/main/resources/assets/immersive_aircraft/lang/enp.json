@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Collision damage.",
   "option.immersive_aircraft.burnFuelInCreative": "Burn fuel in crafty mode.",
   "option.immersive_aircraft.acceptVanillaFuel": "Accept standard fuel.",
+  "option.immersive_aircraft.autoRefuel": "Refill the boiler with any fuel from the inventory.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Use multi-keybindings, may break certain mods.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Show the engine gauge over the hotbar.",
   "option.immersive_aircraft.enableCrashExplosion": "Enable blast.",
