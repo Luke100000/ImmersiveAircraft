@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "衝突によるダメージ",
   "option.immersive_aircraft.burnFuelInCreative": "クリエイティブモードでも燃料を消費する",
   "option.immersive_aircraft.acceptVanillaFuel": "バニラ燃料を許可する",
+  "option.immersive_aircraft.autoRefuel": "ボイラーを在庫から任意の燃料で補充します。",
   "option.immersive_aircraft.useCustomKeybindSystem": "複数のキー割り当てを使用する（一部のmodが壊れる可能性がある）",
   "option.immersive_aircraft.showHotbarEngineGauge": "エンジンゲージをホットバーの上に表示する。",
   "option.immersive_aircraft.enableCrashExplosion": "爆発を有効にする。",
