@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "נזק התנגשות.",
   "option.immersive_aircraft.burnFuelInCreative": "שרוף דלק במצב יצירתי.",
   "option.immersive_aircraft.acceptVanillaFuel": "אשר דלק וונילה.",
+  "option.immersive_aircraft.autoRefuel": "מלא את הדוד בכל דלק מהמלאי.",
   "option.immersive_aircraft.useCustomKeybindSystem": "השתמש במולטי-הגדרת מקשים, עלול לשבור מודים מסויימים.",
   "option.immersive_aircraft.showHotbarEngineGauge": "הצג את מדד המנוע מעל סרגל החם.",
   "option.immersive_aircraft.enableCrashExplosion": "הפעל פיצוץ.",
