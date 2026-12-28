@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Dëmi nga përplasja.",
   "option.immersive_aircraft.burnFuelInCreative": "Akoma karburant në modalitetin krijues.",
   "option.immersive_aircraft.acceptVanillaFuel": "Pranoni karburantin vanilla.",
+  "option.immersive_aircraft.autoRefuel": "Mbushni përsëri kazanin me ndonjë karburant nga inventari.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Përdorni kombinimin e shumë çelësave, mund të prishni disa mods.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Rendero instrumentin e motorit mbi hotbar.",
   "option.immersive_aircraft.enableCrashExplosion": "Aktivizo shpërthimin.",
