@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Poškodbe zaradi trka.",
   "option.immersive_aircraft.burnFuelInCreative": "V ustvarjalnem načinu porabite gorivo.",
   "option.immersive_aircraft.acceptVanillaFuel": "Sprejmite gorivo vanilije.",
+  "option.immersive_aircraft.autoRefuel": "Napolnite kotel s katerim koli gorivom iz zaloge.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Uporabite multi-keybindings, lahko prekinejo nekatere mods.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Prikaz merilnika motorja nad vročo vrstico.",
   "option.immersive_aircraft.enableCrashExplosion": "Omogočite eksplozijo.",
