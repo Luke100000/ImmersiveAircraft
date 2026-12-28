@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Uszkodzenie w wyniku kolizji.",
   "option.immersive_aircraft.burnFuelInCreative": "Spalaj paliwo w trybie kreatywnym.",
   "option.immersive_aircraft.acceptVanillaFuel": "Przyjmij paliwo gry podstawowej.",
+  "option.immersive_aircraft.autoRefuel": "Uzupełnij kocioł dowolnym paliwem z ekwipunku.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Użycie wielu powiązań między kluczami może spowodować uszkodzenie niektórych modów.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Wyrenderuj wskaźnik silnika nad paskiem skrótów.",
   "option.immersive_aircraft.enableCrashExplosion": "Włącz eksplozję.",
