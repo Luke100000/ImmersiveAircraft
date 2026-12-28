@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Pinsalang dulot ng banggaan.",
   "option.immersive_aircraft.burnFuelInCreative": "Sunugin ang gasolina sa creative mode.",
   "option.immersive_aircraft.acceptVanillaFuel": "Tanggapin ang vanilla fuel.",
+  "option.immersive_aircraft.autoRefuel": "Punuin muli ang boiler ng anumang panggatong mula sa imbentaryo.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Gumamit ng multi-keybindings, maaaring masira ang mga tiyak na mods.",
   "option.immersive_aircraft.showHotbarEngineGauge": "I-render ang engine gauge sa ibabaw ng hotbar.",
   "option.immersive_aircraft.enableCrashExplosion": "Paganahin ang pagsabog.",
