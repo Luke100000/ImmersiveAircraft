@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Botsings skade.",
   "option.immersive_aircraft.burnFuelInCreative": "Brandstof verbrand in kreatiewe modus.",
   "option.immersive_aircraft.acceptVanillaFuel": "Aanvaard vanielje brandstof.",
+  "option.immersive_aircraft.autoRefuel": "Vul die ketel weer aan met enige brandstof uit die voorraad.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Gebruik multi-sleutelbindings, kan sekere mods breek.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Vertoond die enjin meter oor die kortbalk.",
   "option.immersive_aircraft.enableCrashExplosion": "Aktiveer ontploffing.",
