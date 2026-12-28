@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Штетата од судири.",
   "option.immersive_aircraft.burnFuelInCreative": "Согорете гориво во креативен режим.",
   "option.immersive_aircraft.acceptVanillaFuel": "Прифатете ванила гориво.",
+  "option.immersive_aircraft.autoRefuel": "Наполнете го котелот со кое било гориво од инвентарот.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Користете мулти-клавиши, можеби ќе сломи некои модули.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Прикажете го моторот над топката.",
   "option.immersive_aircraft.enableCrashExplosion": "Овозможете експлозија.",
