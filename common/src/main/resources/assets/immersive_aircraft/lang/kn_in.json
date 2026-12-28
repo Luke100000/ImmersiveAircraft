@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "ಕೋನ ಗೆಲುವು.",
   "option.immersive_aircraft.burnFuelInCreative": "ಲೇಖನ ಮೋಡ್‌ನಲ್ಲಿ ಇಂಧನ ಸುಟ್ಟಿರಿ.",
   "option.immersive_aircraft.acceptVanillaFuel": "ಬುದ್ದಿ ಇಂಧನ ಕೊಳ್ಳಿರಿ.",
+  "option.immersive_aircraft.autoRefuel": "Refill the boiler with any fuel from the inventory.",
   "option.immersive_aircraft.useCustomKeybindSystem": "ಬಹು ಕೀಬೋರ್ಡ್‌ಗಳನ್ನು ಬಳಸಿ, ಕೆಲವು ವಿಧಾನಗಳನ್ನು ಒಡೆಬಹುದು.",
   "option.immersive_aircraft.showHotbarEngineGauge": "ಹಾಟ್‌ಬಾರ್‌ನಲ್ಲಿ ಎಂಜಿನ್ ಮೀಟರ್ ಅನ್ನು ರೆಂಡರ್ ಮಾಡಿ.",
   "option.immersive_aircraft.enableCrashExplosion": "ಸ್ಫೋಟವನ್ನು ಸಕ್ರಿಯಪಡಿಸಿ.",
