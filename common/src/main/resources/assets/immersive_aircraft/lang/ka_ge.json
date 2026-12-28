@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "შეხვედრის ზიანი.",
   "option.immersive_aircraft.burnFuelInCreative": "განახლების საწვავის დაწვით.",
   "option.immersive_aircraft.acceptVanillaFuel": "მოიწვევეთ ვანის საწვავი.",
+  "option.immersive_aircraft.autoRefuel": "დატენეთ ქვაბი ინვენტარიდან ნებისმიერი საწვავით.",
   "option.immersive_aircraft.useCustomKeybindSystem": "გამოიყენეთ მრავალსაჭირეების სისტემები, შესაძლოა გარკვეულ მოდებზე დაზიანდეს.",
   "option.immersive_aircraft.showHotbarEngineGauge": "ჩვენება ძრავის ველოსიპედის ზედა ნაწილში.",
   "option.immersive_aircraft.enableCrashExplosion": "ჩართეთ აფეთქება.",
