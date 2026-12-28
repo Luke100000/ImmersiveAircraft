@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Damnificatio collisionalis.",
   "option.immersive_aircraft.burnFuelInCreative": "Utere combustibili in modo creativo.",
   "option.immersive_aircraft.acceptVanillaFuel": "Accipe combustibile vanilla.",
+  "option.immersive_aircraft.autoRefuel": "Recapeala olla quolibet fomite ex inventario.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Utere multi-keybindings, certa modifica frangere potest.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Fac ut indicem machinae in hotbaria appareat.",
   "option.immersive_aircraft.enableCrashExplosion": "Activa explosio.",
