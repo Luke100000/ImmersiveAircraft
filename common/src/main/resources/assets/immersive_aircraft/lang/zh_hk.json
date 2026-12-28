@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "碰撞損壞。",
   "option.immersive_aircraft.burnFuelInCreative": "在創意模式中燃燒燃料。",
   "option.immersive_aircraft.acceptVanillaFuel": "接受香草燃料。",
+  "option.immersive_aircraft.autoRefuel": "從物品欄中選擇任何燃料，將鍋爐加滿。",
   "option.immersive_aircraft.useCustomKeybindSystem": "使用多重關鍵綁定，可能會破壞某些 MOD。",
   "option.immersive_aircraft.showHotbarEngineGauge": "在 hotbar 上渲染引擎儀表。",
   "option.immersive_aircraft.enableCrashExplosion": "啟動爆炸。",
