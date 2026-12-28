@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Kerusakan akibat tabrakan.",
   "option.immersive_aircraft.burnFuelInCreative": "Membakar bahan bakar dalam mode kreatif.",
   "option.immersive_aircraft.acceptVanillaFuel": "Menerima bahan bakar vanila.",
+  "option.immersive_aircraft.autoRefuel": "Isi ulang ketel dengan bahan bakar apa pun dari inventaris.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Menggunakan multi-keybinding, dapat merusak mod tertentu.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Render pengukur mesin di atas hotbar.",
   "option.immersive_aircraft.enableCrashExplosion": "Aktifkan ledakan.",
