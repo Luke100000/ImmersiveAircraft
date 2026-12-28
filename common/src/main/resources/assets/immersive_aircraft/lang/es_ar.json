@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Daños por colisión.",
   "option.immersive_aircraft.burnFuelInCreative": "Utilizar nafta en modo creativo.",
   "option.immersive_aircraft.acceptVanillaFuel": "Acepta la nafta vainilla.",
+  "option.immersive_aircraft.autoRefuel": "Refill the boiler with any fuel from the inventory.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Utilizar vinculación de teclas múltiples, puede romper ciertos mods.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Renderiza el indicador del motor sobre la barra de objetos.",
   "option.immersive_aircraft.enableCrashExplosion": "Activar explosión.",
