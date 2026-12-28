@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Тикшеренеү зыяны.",
   "option.immersive_aircraft.burnFuelInCreative": "Ижад итеү режимында топливо яндырығыҙ.",
   "option.immersive_aircraft.acceptVanillaFuel": "Ваниль топлива ҡабул итегеҙ.",
+  "option.immersive_aircraft.autoRefuel": "Котелде инвентарҙан теләһә ниндәй яғыулыҡ менән тултырығыҙ.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Күп-күп функциялар ҡулланығыҙ, ҡайһы бер модтарға зыяны төшөрөр.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Ҡуллана торған күрһәткесте тамғалар экрандарының өҫтөнән күрсәт.",
   "option.immersive_aircraft.enableCrashExplosion": "Взрывҙы включи.",
