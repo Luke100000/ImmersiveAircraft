@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Oštećenje pri sudaru.",
   "option.immersive_aircraft.burnFuelInCreative": "Spalite gorivo u kreativnom načinu.",
   "option.immersive_aircraft.acceptVanillaFuel": "Prihvatite vanilijsko gorivo.",
+  "option.immersive_aircraft.autoRefuel": "Napuni kotao bilo kojim gorivom iz inventara.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Koristite multi-tipke, što može slomiti određene modove.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Prikaži mjerač motora iznad vruće trake.",
   "option.immersive_aircraft.enableCrashExplosion": "Omogući eksploziju.",
