@@ -1,3 +1,7 @@
+# 1.8.1
+
+* Fixed vehicles accumulating runaway velocity in flowing water
+
 # 1.8.0
 
 * Added "autoRefuel"
