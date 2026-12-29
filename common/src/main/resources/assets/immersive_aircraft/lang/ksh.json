@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Kollisionsschaden.",
   "option.immersive_aircraft.burnFuelInCreative": "Brenne Kraftstoff im Kreativmodus.",
   "option.immersive_aircraft.acceptVanillaFuel": "Akzeptiere Vanilla-Kraftstoff.",
+  "option.immersive_aircraft.autoRefuel": "Refill the boiler with any fuel from the inventory.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Verwende Mehrfach-Tastenbelegungen, dies kann aber andere Mods beeinflussen.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Zeige das Motorenmessgerät über der Hotbar an.",
   "option.immersive_aircraft.enableCrashExplosion": "Explosion aktivieren.",

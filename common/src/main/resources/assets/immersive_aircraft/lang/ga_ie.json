@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Díobháil ar theagmháil.",
   "option.immersive_aircraft.burnFuelInCreative": "Dó breosla i mód cruthaitheora.",
   "option.immersive_aircraft.acceptVanillaFuel": "Gheobhaidh breosla vanilla.",
+  "option.immersive_aircraft.autoRefuel": "Líon an ghoibheár arís le haon bhreosla ón bhfardal.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Úsáidilt eochairchórais il, d'fhéadfadh gafa a chur ar chomhoibriún áirithe.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Conas go léir tar éis an ghríobh, os coinne atá os do chomhair a cram.",
   "option.immersive_aircraft.enableCrashExplosion": "Gníomhachtú pléasc.",

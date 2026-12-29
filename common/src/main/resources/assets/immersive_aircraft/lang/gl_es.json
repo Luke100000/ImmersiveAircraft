@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Dano por colisión.",
   "option.immersive_aircraft.burnFuelInCreative": "Queimar combustible en modo creativo.",
   "option.immersive_aircraft.acceptVanillaFuel": "Aceptar combustible vanilla.",
+  "option.immersive_aircraft.autoRefuel": "Enche de novo a caldeira con calquera combustible do inventario.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Usa combinacións de teclas múltiples, pode romper certos mods.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Representa o medidor do motor sobre a barra de acceso rápido.",
   "option.immersive_aircraft.enableCrashExplosion": "Activa a explosión.",

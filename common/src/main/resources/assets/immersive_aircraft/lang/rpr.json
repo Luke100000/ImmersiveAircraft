@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Повреждения при столкновении.",
   "option.immersive_aircraft.burnFuelInCreative": "Сжигай топливо в творческом режиме.",
   "option.immersive_aircraft.acceptVanillaFuel": "Прими ванильное топливо.",
+  "option.immersive_aircraft.autoRefuel": "Refill the boiler with any fuel from the inventory.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Используй многоключевые привязки, может сломать некоторые моды.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Изобразите индикатор двигателя над хотбаром.",
   "option.immersive_aircraft.enableCrashExplosion": "Включи взрыв.",

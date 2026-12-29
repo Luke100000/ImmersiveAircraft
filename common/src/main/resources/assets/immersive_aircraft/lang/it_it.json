@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Danni da collisione.",
   "option.immersive_aircraft.burnFuelInCreative": "Brucia carburante in modalità creativa.",
   "option.immersive_aircraft.acceptVanillaFuel": "Accetta il carburante alla vaniglia.",
+  "option.immersive_aircraft.autoRefuel": "Ricaricare la caldaia con qualsiasi combustibile dall'inventario.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Usa legami multipli, potrebbe rompere alcune mod.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Renderizza l'indicatore del motore sopra la hotbar.",
   "option.immersive_aircraft.enableCrashExplosion": "Abilita l'esplosione.",

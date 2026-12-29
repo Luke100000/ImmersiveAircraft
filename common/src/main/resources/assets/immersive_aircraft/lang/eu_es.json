@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "TalKa kaltea.",
   "option.immersive_aircraft.burnFuelInCreative": "Erregai erre sorkuntza moduan.",
   "option.immersive_aircraft.acceptVanillaFuel": "Onartu vanilako erregaira.",
+  "option.immersive_aircraft.autoRefuel": "Berriz bete berogailua inbentarioko edozein erregairekin.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Erabili multi-gakoak, batzuk haustea sor dezake.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Motor irizpidea berotze agerikoaren gainean irudikatu.",
   "option.immersive_aircraft.enableCrashExplosion": "Leherketa gaitzitu.",

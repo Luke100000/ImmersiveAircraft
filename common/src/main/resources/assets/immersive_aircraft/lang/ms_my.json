@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Kerosakan akibat perlanggaran.",
   "option.immersive_aircraft.burnFuelInCreative": "Bakar bahan api dalam mod kreatif.",
   "option.immersive_aircraft.acceptVanillaFuel": "Terima bahan api vanilla.",
+  "option.immersive_aircraft.autoRefuel": "Isikan semula dandang dengan mana-mana bahan api dari inventori.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Gunakan pengikat kunci pelbagai, mungkin akan mematahkan beberapa mod.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Menampilkan pengukur enjin di atas hotbar.",
   "option.immersive_aircraft.enableCrashExplosion": "Aktifkan letupan.",

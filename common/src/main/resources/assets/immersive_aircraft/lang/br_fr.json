@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Damner takiad.",
   "option.immersive_aircraft.burnFuelInCreative": "Tregas ar fuel en ar mod krouet.",
   "option.immersive_aircraft.acceptVanillaFuel": "Accepte fuel vanilla.",
+  "option.immersive_aircraft.autoRefuel": "Adleuniit ar c'hoaler gant forzh peseurt trelosk eus ar roll-stok.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Implijañ kevradoù-mesur, sklaer pras.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Skeudenn ur balatad ar fin.",
   "option.immersive_aircraft.enableCrashExplosion": "Kinn ur fiñval.",

@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Kokkupõrkekahjustus.",
   "option.immersive_aircraft.burnFuelInCreative": "Põleta kütust loomingulises režiimis.",
   "option.immersive_aircraft.acceptVanillaFuel": "Võtke vastu vanillikütus.",
+  "option.immersive_aircraft.autoRefuel": "Täida katel varudest mis tahes kütusega.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Kasutage mitme võtmeühendust, võib rikkuda teatud modid.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Renderda mootorinäidik üle kuumariba.",
   "option.immersive_aircraft.enableCrashExplosion": "Luba plahvatus.",

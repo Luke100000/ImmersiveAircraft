@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Sadursmes bojājumi.",
   "option.immersive_aircraft.burnFuelInCreative": "Radošajā režīmā sadedzini degvielu.",
   "option.immersive_aircraft.acceptVanillaFuel": "Pieņem vaniļas degvielu.",
+  "option.immersive_aircraft.autoRefuel": "Uzpildiet katlu ar jebkuru degvielu no inventāra.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Izmantot multi-keybindings, var sabojāt dažus modus.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Pārveidojiet motora rādītāju virs karstās joslas.",
   "option.immersive_aircraft.enableCrashExplosion": "Iespējot sprādzienu.",

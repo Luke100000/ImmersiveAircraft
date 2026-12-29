@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Kollisionsskadi.",
   "option.immersive_aircraft.burnFuelInCreative": "Brenna brennievni í skapandi mód.",
   "option.immersive_aircraft.acceptVanillaFuel": "Taka móti vanilju brennievni.",
+  "option.immersive_aircraft.autoRefuel": "Refill the boiler with any fuel from the inventory.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Brúka fleirfaldar bindingar, kann broytast eitthvørt mods.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Sjórna motor málingina yvir heita bar.",
   "option.immersive_aircraft.enableCrashExplosion": "Aktivera sprenging.",

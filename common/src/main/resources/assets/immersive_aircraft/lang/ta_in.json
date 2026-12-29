@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "மோதல் சேதம்.",
   "option.immersive_aircraft.burnFuelInCreative": "சுயாதீன முறையில் எரிபொருளை எரிக்கவும்.",
   "option.immersive_aircraft.acceptVanillaFuel": "வனிலா எரிபொருளை ஏற்றுக்கொள்ளவும்.",
+  "option.immersive_aircraft.autoRefuel": "பொருட்களஞ்சியத்தில் உள்ள எந்த எரிபொருளையும் கொண்டு கொதிகலனை மீண்டும் நிரப்பவும்.",
   "option.immersive_aircraft.useCustomKeybindSystem": "பல-கீபைண்டிங்ஸை பயன்படுத்தவும், சில மாட்களை உடைக்கலாம்.",
   "option.immersive_aircraft.showHotbarEngineGauge": "இன்ஜின் கேஜை ஹாட்பார் மீது வழங்கவும்.",
   "option.immersive_aircraft.enableCrashExplosion": "வெடிப்பை இயக்கவும்.",

@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "آسیب برخورد.",
   "option.immersive_aircraft.burnFuelInCreative": "در حالت خلاق سوخت را بسوزانید.",
   "option.immersive_aircraft.acceptVanillaFuel": "سوخت وانیل را بپذیرید.",
+  "option.immersive_aircraft.autoRefuel": "بویلر را با هر سوختی از انبار دوباره پر کنید.",
   "option.immersive_aircraft.useCustomKeybindSystem": "از پیکربندی کلید چندگانه استفاده کنید، ممکن است برخی از ماژول‌ها شکسته شوند.",
   "option.immersive_aircraft.showHotbarEngineGauge": "نمایش دماسنج در بالای نوار ابزار.",
   "option.immersive_aircraft.enableCrashExplosion": "فعال کردن انفجار.",

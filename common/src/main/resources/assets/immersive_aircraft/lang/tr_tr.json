@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Çarpışma hasarı.",
   "option.immersive_aircraft.burnFuelInCreative": "Yaratıcı modda yakıt yakın.",
   "option.immersive_aircraft.acceptVanillaFuel": "Vanilya yakıtını kabul edin.",
+  "option.immersive_aircraft.autoRefuel": "Kazanı, envanterdeki herhangi bir yakıtla doldurun.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Çoklu tuş ataması kullanın, bazı modları bozabilir.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Motor göstergesini hızlı erişim çubuğunun üzerine yerleştirin.",
   "option.immersive_aircraft.enableCrashExplosion": "Patlamayı etkinleştirin.",

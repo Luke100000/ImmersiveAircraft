@@ -105,6 +105,7 @@
   "option.immersive_aircraft.collisionDamage": "Ζημιές από σύγκρουση.",
   "option.immersive_aircraft.burnFuelInCreative": "Να καίγονται καύσιμα στη δημιουργική λειτουργία.",
   "option.immersive_aircraft.acceptVanillaFuel": "Να αποδέχονται καύσιμα του βασικού παιχνιδιού.",
+  "option.immersive_aircraft.autoRefuel": "Ξαναγεμίστε το λέβητα με οποιοδήποτε καύσιμο από το απόθεμα.",
   "option.immersive_aircraft.useCustomKeybindSystem": "Χρήση πολλαπλών συνδιασμών κλειδιών, που μπορεί να σπάσει ορισμένα mods.",
   "option.immersive_aircraft.showHotbarEngineGauge": "Δείξε το μετρητή κινητήρα πάνω από τη γραμμή θερμότητας.",
   "option.immersive_aircraft.enableCrashExplosion": "Ενεργοποίηση της έκρηξης κατά το τρακάρισμα.",
