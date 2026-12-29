@@ -2,6 +2,7 @@
 
 * Added support for Controlify 4, fixing a crash with a connected controller
 * Controlify 3 is no longer supported
+* Fixed vehicles accumulating runaway velocity in flowing water
 
 # 1.8.0
 

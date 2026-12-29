@@ -359,6 +359,11 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
     }
 
     @Override
+    public boolean isPushedByFluid() {
+        return isLocalInstanceAuthoritative();
+    }
+
+    @Override
     public Vec3 getRelativePortalPosition(Direction.@NotNull Axis portalAxis, BlockUtil.@NotNull FoundRectangle portalRect) {
         return LivingEntity.resetForwardDirectionOfRelativePortalPosition(super.getRelativePortalPosition(portalAxis, portalRect));
     }
@@ -622,6 +627,8 @@ public class VehicleEntity extends net.minecraft.world.entity.vehicle.VehicleEnt
             updateController();
 
             move(MoverType.SELF, getDeltaMovement());
+        } else {
+            setDeltaMovement(Vec3.ZERO);
         }
 
         applyEffectsFromBlocks();
